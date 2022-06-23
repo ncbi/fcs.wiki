@@ -172,7 +172,7 @@ The output directory will contain the following files:
 * *< base>.taxonomy.rpt*  
 * *< base>.fcs_genome_report.txt*
 
-Please review the *< base>.fcs_genome_report.txt* output first. For more details on the *< base>.taxonomy.rpt*, please review the [Taxonomy Report Output](https://bitbucket.ncbi.nlm.nih.gov/projects/FCS/repos/av_screen_x/browse/public-documentation/quickstarts/taxonomy_rpt.md) documentation.  
+Please review the *< base>.fcs_genome_report.txt* output first. For more details on the *< base>.taxonomy.rpt*, please review the [Taxonomy Report Output](https://github.com/ncbi/fcs/wiki/Taxonomy-report) documentation.  
 
 
 
