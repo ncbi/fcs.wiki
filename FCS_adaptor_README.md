@@ -84,7 +84,7 @@ run_av_screen_x
 $
 ```
 The output from this example (*_fcs_report.txt_*) should match this file: \
-https://github.com/ncbi/fcs/main/examples/fcsadaptor_prok_test.fa.gz/fcsadaptor_prok_test_output.txt
+https://github.com/ncbi/fcs/raw/main/examples/fcsadaptor_prok_test_output.txt
 
 
 ## Rules for Action Assignment
