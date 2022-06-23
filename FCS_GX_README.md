@@ -22,7 +22,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
 1. Log into your terminal and ensure either **Docker** or **Singularity** is installed.  
 **Note:** The current Singularity image is made using version 3.4.0.
 
-1. Retrieve the *run_fcsgenome* script and an example FASTA file from the FCS FTP server:   
+1. Retrieve the *run_fcsgenome* script and an example FASTA file:   
     ```
     curl -o run_fcsgenome.py https://github.com/ncbi/fcs/raw/main/dist/run_fcsgenome.py   
     curl -o fcsgenome_test.fa.gz https://github.com/ncbi/fcs/raw/main/examples/fcsgenome_test.fa.gz
@@ -107,7 +107,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
    ```
    head -n 5 gx_out/fcsgenome_test.6973.taxonomy.rpt
    ```  
-   Output content should match the example output found in the FTP repository:  
+   Output content should match the example output found in the GitHub repository:  
    https://github.com/ncbi/fcs/raw/main/examples/fcsgenome_test.6973.taxonomy.rpt  
    and  
    https://github.com/ncbi/fcs/raw/main/examples//fcsgenome_test.6973.fcs_genome_report.txt
