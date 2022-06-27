@@ -15,7 +15,7 @@ FCS-adaptor is available as a Docker image. Please ensure Docker is installed on
    ```
 1. Get a copy of the run script:
    ```
-   curl https://github.com/ncbi/fcs/raw/main/dist/run_fcsadaptor.sh -o run_fcsadaptor.sh
+   curl https://github.com/ncbi/fcs/raw/main/dist/run_fcsadaptor.sh -o run_fcsadaptor.sh -L
    ```
 1. Change the permissions of the *_run_fcsadaptor.sh_*:
     ```
@@ -27,7 +27,7 @@ FCS-adaptor is available as a Docker image. Please ensure Docker is installed on
     ```
 1. Place your FASTA file inside the *_inputdir_* directory. You may also use this example FASTA file:
    ```
-   curl https://github.com/ncbi/fcs/raw/main/examples/fcsadaptor_prok_test.fa.gz -o ./inputdir/fcsadaptor_prok_test.fa.gz
+   curl https://github.com/ncbi/fcs/raw/main/examples/fcsadaptor_prok_test.fa.gz -o ./inputdir/fcsadaptor_prok_test.fa.gz -L
    ```
 
 1. From the *_fcsx_* directory, run the following command. Use either `--prok` or `--euk` depending on the input sequence organism domain:
