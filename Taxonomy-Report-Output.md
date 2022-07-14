@@ -1,6 +1,6 @@
 
 
-The initial report from FCS-GX is provided in the file **< basename of fasta file>.< tax-id provided>.taxonomy.rpt**. For more FCS-GX details and quickstart instructions, please review the [FCS-GX](https://github.com/ncbi/fcs/wiki/FCS_GX_README) documentation.
+The initial report from FCS-GX is provided in the file **< basename of fasta file>.< tax-id provided>.taxonomy.rpt**. For more FCS-GX details and quickstart instructions, please review the [FCS-GX](https://github.com/ncbi/fcs/wiki/FCS%E2%80%90GX) documentation.
 
 The following table illustrates column numbers (first column) with corresponding column headers (second column):
 ```
