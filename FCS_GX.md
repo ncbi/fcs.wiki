@@ -1,4 +1,4 @@
-# FCS-GX
+
 Foreign contamination screening (FCS)-GX is a genome-level contamination detecting tool based on a cross-species alignment component called the GX aligner. FCS-GX is one module within a larger NCBI foreign contamination screening program suite.
 
 To assign contaminants, FCS-GX requires an input assembly in FASTA format and a numeric NCBI taxonomic identifier (tax-id) corresponding to the source genome. The GX aligner then matches sequences to a large database of NCBI genomes through modified k-mer seeds, and resolves matches to alignments.
