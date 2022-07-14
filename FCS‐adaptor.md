@@ -1,4 +1,4 @@
-# FCS-adaptor
+
 Foreign contamination screening (FCS)-adaptor is a VecScreen-based program to detect adaptor contamination in genomic sequences. This tool is one module within a larger NCBI FCS program suite. 
 
 ## System Prerequisites
