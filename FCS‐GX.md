@@ -1,18 +1,19 @@
+# FCS-GX
+FCS-GX detects contamination from foreign organisms in genome sequences. This tool is one module within the NCBI Foreign Contamination Screening (FCS) program suite.
 
-Foreign contamination screening (FCS)-GX is a genome-level contamination detecting tool based on a cross-species alignment component called the GX aligner. FCS-GX is one module within a larger NCBI foreign contamination screening program suite.
-
-To assign contaminants, FCS-GX requires an input assembly in FASTA format and a numeric NCBI taxonomic identifier (tax-id) corresponding to the source genome. The GX aligner then matches sequences to a large database of NCBI genomes through modified k-mer seeds, and resolves matches to alignments.
-
-The GX aligner operates in two passes. In the first pass, GX retains identifiers from taxonomic groups with the highest scoring alignments and filters out lower scoring alignments. During this phase, GX also performs masking for both low-complexity and high-copy repeats. In the second pass, sequence alignments are refined and extended to produce final coverage and scoring metrics.
-
-FCS-GX detects contaminant sequences when their taxonomic assignment is different from the user provided tax-id. A contamination summary report provides the counts and total sizes of contaminant regions. Results are also provided at the sequence-level for the inspection of FCS-GX assignments.
+FCS-GX operates in five main steps:
+1. Repeat and low-complexity sequence masking
+1. Alignment to reference database using GX aligner
+1. Alignment refinement with high-scoring taxa matches
+1. Classify sequences to assign taxonomic divisions
+1. Generate contaminant cleaning actions
 
 ## Prerequisites 
 
 1. FCS-GX is available as a **Docker** or **Singularity** image. Please ensure either Docker or Singularity is installed on your terminal, and use Python 3.7 or higher to run FCS-GX.
-1. A FASTA file.
+1. Technical requirements: a host with sufficient shared memory to hold the database and accessory files (approximately 460 GiB). Execution can utilize up to 48 CPU cores. A Google Cloud Platform (GCP) host such as n2-highmem-64 (64 vCPUs, 512 GB) is sufficient for execution. Optionally, sufficient disk space to save a local copy of the database files (approximately 460 GB) should avoid repeated downloads from NCBI's FTP site.
+1. A genome assembly in FASTA format.
 1. The tax-id of the organism.
-1. Technical requirements: a host with sufficient shared memory to hold the database and accessory files (approximately 460 GiB). Execution can utilize up to 48 CPU cores. A Google Cloud Platform (GCP) host such as n2-highmem-64 (64 vCPUs, 512GB) is sufficient for execution. Optionally, sufficient disk space to save a local copy of the database files (approximately 460 GB) should avoid repeated downloads from NCBI's FTP site.
 
 
 ## Quickstart 
@@ -22,14 +23,14 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
 1. Log into your terminal and ensure either **Docker** or **Singularity** is installed.  
 **Note:** The current Singularity image is made using version 3.4.0.
 
-1. Retrieve the *run_fcsgenome* script and an example FASTA file:   
+1. Retrieve the *run_fcsgx* script and an example FASTA file:   
     ```
-    curl -o run_fcsgenome.py https://github.com/ncbi/fcs/raw/main/dist/run_fcsgenome.py -L   
-    curl -o fcsgenome_test.fa.gz https://github.com/ncbi/fcs/raw/main/examples/fcsgenome_test.fa.gz -L
+    curl -o run_fcsgx.py https://github.com/ncbi/fcs/raw/main/dist/run_fcsgx.py   
+    curl -o fcsgx_test.fa.gz https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.fa.gz
     ```
     For **Singularity**, retrieve this additional image file:  
     ```
-    curl -o fcs-genome.sif https://ftp.ncbi.nlm.nih.gov/pub/murphyte/FCS/FCS-genome/singularity/gx-develop-latest.sif -L
+    curl -o fcsgx.sif https://ftp.ncbi.nlm.nih.gov/pub/murphyte/FCS/FCS-genome/singularity/gx-develop-latest.sif
     ```
 
 1. Create a shared memory space. Many use cases will require elevated privileges and assistance from system administrators. There are several administrative decisions to make at this point. The first is whether to create the shared memory in a permanent or temporary location, and the second is whether to use or avoid */dev/shm*. Thirdly, you may also avoid using shared memory altogether:  
@@ -74,26 +75,26 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
     ```
     mkdir -p ./gx_out
     ```  
-1. Parameterize and run the *run_fcsgenome.py* script.  
+1. Parameterize and run the *run_fcsgx.py* script.  
    The shared memory database and the local backup database paths are specified using *--gx-db* and *--gx-db-disk*, respectively. The script checks the shared memory path for the database and, if needed, loads it from the local backup database path.  
    - For **Docker**  
        - Verify functionality by using a small *test-only* database: 
          ```
-         python3 ./run_fcsgenome.py --fasta ./fcsgenome_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/test-only" --gx-db-disk ./gxdb --split-fasta --tax-id 6973
+         python3 ./run_fcsgx.py --fasta ./fcsgx_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/test-only" --gx-db-disk ./gxdb --split-fasta --tax-id 6973
          ```
        - For normal runs, use the complete *all* database:
          ```
-         python3 ./run_fcsgenome.py --fasta ./fcsgenome_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 6973
+         python3 ./run_fcsgx.py --fasta ./fcsgx_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 6973
          ```
 
    - For **Singularity**:
        - Verify functionality by using a small *test-only* database:
          ```
-         python3 ./run_fcsgenome.py --fasta ./fcsgenome_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/test-only" --gx-db-disk ./gxdb --split-fasta --tax-id 6973 --container-engine=singularity --image=fcs-genome.sif
+         python3 ./run_fcsgx.py --fasta ./fcsgx_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/test-only" --gx-db-disk ./gxdb --split-fasta --tax-id 6973 --container-engine=singularity --image=fcs-gx.sif
          ```  
        - For normal runs, use the complete *all* database:    
          ```
-         python3 ./run_fcsgenome.py --fasta ./fcsgenome_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 6973 --container-engine=singularity --image=fcs-genome.sif
+         python3 ./run_fcsgx.py --fasta ./fcsgx_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 6973 --container-engine=singularity --image=fcs-gx.sif
          ```  
    
    **Note:** Downloading and copying to shared memory may require extensive waits due to the large file sizes. These downloads and copies may be monitored with:  
@@ -105,14 +106,14 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
    **Note:** There is an option to provide a manifest file which lists the paths to multiple fasta files using the option `--fasta <filename>.mft` 
 1. Inspect the output file:  
    ```
-   head -n 5 gx_out/fcsgenome_test.6973.taxonomy.rpt
+   head -n 5 gx_out/fcsgx_test.6973.taxonomy.rpt
    ```  
    Output content should match the example output found in the GitHub repository:  
-   https://github.com/ncbi/fcs/raw/main/examples/fcsgenome_test.6973.taxonomy.rpt  
+   https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.6973.taxonomy.rpt  
    and  
-   https://github.com/ncbi/fcs/raw/main/examples//fcsgenome_test.6973.fcs_genome_report.txt
+   https://github.com/ncbi/fcs/raw/main/examples//fcsgx_test.6973.fcs_genome_report.txt
 
-1. Apply *run_fcsgenome.py* to additional genomes you wish to screen. Once you have finished screening, you may remove the database from shared memory:  
+1. Apply *run_fcsgx.py* to additional genomes you wish to screen. Once you have finished screening, you may remove the database from shared memory:  
    ```
    rm -rf "${SHM_LOC}/"
    ```  
@@ -120,11 +121,11 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
 
 ## Usage Examples 
 
-You can run FCS-GX on an assembly by providing the FASTA file and a tax-id. Tax-id for an organism can be retrieved from the NCBI Taxonomy website.  
+You can run FCS-GX on an assembly by providing the FASTA file and a taxonomic identifier (tax-id). The appropriate tax-id for an organism can be retrieved from the NCBI Taxonomy website.  
 [https://www.ncbi.nlm.nih.gov/taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy)  
 
 ```
-python3 ./run_fcsgenome.py --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 508771 
+python3 ./run_fcsgx.py --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 508771 
 ```
 
 You may check if the complete database is downloaded successfully to *${SHM_LOC}/gxdb*:
@@ -138,41 +139,63 @@ all.taxa.tsv
 ```
 A successful FCS-GX run will print the parameters of the run, sequence masking progress, and a contamination summary report:
 ```
-fasta:                    /sample-volume/GCA_000006565.2_TGA4_genomic.fna.gz
-tax-id:                   508771
-blast-div:                'apicomplexans'
-gx-div:                   'alveolates'
-split-fasta:              True
-output:                   /output-volume/GCA_000006565.2_TGA4_genomic.508771.taxonomy.rpt
-Collected masking stats:  0.0631311 Gbp; 2.52918s; 24.9611 Mbp/s. Baseline: 1.13985
+tax-id    : 508771
+fasta     : /sample-volume/GCA_000006565.2_TGA4_genomic.fna.gz
+size      : 16.63 MiB
+split-fa  : True
+BLAST-div : apicomplexans
+gx-div    : prst:alveolates
+w/same-tax: True
+output    : /output-volume/GCA_000006565.2_TGA4_genomic.508771.taxonomy.rpt
 
-Processed 2511 queries, 65.5212Mbp in 7.62548s. (8.5924Mbp/s)
-Read 508397 lines, kept 485569 lines, tossed 22828 lines
-primary-divs: {'alveolates'} (99%)
-well-represented divs: {'alveolates', 'nematodes', 'prok|high GC Gram+', 'primates'}
+--------------------------------------------------------------------
+
+Collecting masking statistics...
+Collected masking stats:  0.0656724 Gbp; 2.43494s; 26.9707 Mbp/s. Baseline: 1.13296
+
+63.2MiB 0:00:15 [4.08MiB/s] [4.08MiB/s]
+Processed 2511 queries, 65.5212Mbp in 19.2042s. (3.41181Mbp/s)
+Source file ./GCA_000006565.2.taxonomy.rpt.tmp
+primary-divs: ['prst:alveolates'] (99%)
+Top represented divs:
+    prst:alveolates      65018936 bp
+    anml:primates          130358 bp
+    anml:nematodes          54947 bp
+    prok:high GC Gram+      26816 bp
+
 Aggregate coverage: 100%
--------------------------------------------------------------------------------
 
+--------------------------------------------------------------------
 
-Contamination summary:
-----------------------
-#div                        count  len
-TOTAL                       314    225952 
------                       -----  -----
-primates                    239    146361 
-nematodes                   34     55025  
-prok|high GC Gram+          37     20087  
-rodents                     1      1460   
-mammals                     1      1437   
-prok|CFB group bacteria     1      1047   
-ascomycetes                 1      535    
+fcs_gx_report.txt contamination summary:
+--------------------------------------------
+TOTAL                            304     215680
+-----                          ----- ----------
+anml:primates                    214     131198
+anml:nematodes                    34      55025
+prok:high GC Gram+                44      22741
+anml:insects                       8       3573
+anml:rodents                       1       1460
+anml:mammals                       1        639
+fung:ascomycetes                   1        535
+prok:CFB group bacteria            1        509
+
+--------------------------------------------------------------------
+
+fcs_gx_report.txt action summary:
+-------------------------------------
+TOTAL                            304     215680
+-----                          ----- ----------
+EXCLUDE                          304     215680
+
+--------------------------------------------------------------------
 ```
 The output directory will contain the following files:  
 
 * *< base>.taxonomy.rpt*  
-* *< base>.fcs_genome_report.txt*
+* *< base>.fcs_gx_report.txt*
 
-Please review the *< base>.fcs_genome_report.txt* output first. For more details on the *< base>.taxonomy.rpt*, please review the [Taxonomy Report Output](https://github.com/ncbi/fcs/wiki/Taxonomy-report) documentation.  
+Please review the *< base>.fcs_gx_report.txt* output first. For more details on the *< base>.taxonomy.rpt*, please review the [Taxonomy Report Output](https://github.com/ncbi/fcs/wiki/Taxonomy-report) documentation.  
 
 
 
@@ -181,7 +204,7 @@ This section discusses the FCS-GX report output, several output examples, and ho
 
 ### FCS-GX Report Output 
 
-A final report of recommended actions from FCS-GX is provided in the file *< basename of fasta file>.< tax-id provided>.fcs_genome_report.txt*. 
+A final report of recommended actions from FCS-GX is provided in the file *< basename of fasta file>.< tax-id provided>.fcs_gx_report.txt*. 
 
 The following table illustrates column numbers (first column) with corresponding column headers (second column): 
 
@@ -209,7 +232,7 @@ The following table illustrates column numbers (first column) with corresponding
 * Column 8: The taxonomic name of the top contaminant organism identified by FCS-GX; the actual contaminant may be from a related species.
 
 ### Example Outputs 
-The output below demonstrates some examples from the *fcs_genome_report.txt* output: 
+The output below demonstrates some examples from the *fcs_gx_report.txt* output: 
  
 ```
 #seq_id      start_pos   end_pos   length   action    div               agg_cont_cov   top_tax_name 
@@ -223,16 +246,22 @@ DS028172.1   288312      304838    924226   FIX       prok|firmicutes   16      
 
 ### Interpreting Outputs 
 
-The following steps will help you parse/interpret the *fcs_genome_report.txt* output:  
+The following steps will help you parse/interpret the *fcs_gx_report.txt* output:  
   
   Retrieve accessions marked as EXCLUDE:   
-  `grep -w EXCLUDE GCA_000222875.2.fcs_genome_report.txt`
+  ```
+  grep -w EXCLUDE GCA_000222875.2.fcs_gx_report.txt
+  ```
 
   Retrieve the total number of accessions marked as EXCLUDE:   
-  `grep -w EXCLUDE GCA_000222875.2.fcs_genome_report.txt | cut -f 1 | sort -u | wc -l`
+  ```
+  grep -w EXCLUDE GCA_000222875.2.fcs_gx_report.txt | cut -f 1 | sort -u | wc -l
+  ```
 
   Retrieve the total number of basepairs marked as EXCLUDE:   
-  `grep -w EXCLUDE GCA_000222875.2.fcs_genome_report.txt | awk '{sum+=$3-$2+1}END{print sum}'`
+  ```
+  grep -w EXCLUDE GCA_000222875.2.fcs_gx_report.txt | awk '{sum+=$3-$2+1}END{print sum}'
+  ```
 
   You can also replace "EXCLUDE" in the above commands with FIX, REVIEW, or TRIM to get corresponding values for these actions, respectively.  
 
@@ -243,7 +272,7 @@ FCS-GX is a Python script that runs Docker images wrapping C++ and Python execut
   
 ### Method 
   
-FCS-GX’s cross-species aligner GX constructs initial alignments based on hashed k-mer (h-mer) matches where k-mers are modified to allow matches on similar sequences as you would expect to find between related species. The h-mer matches are extended through several rounds of refinement into cross-species alignments, and filtered and grouped by taxonomy. For each sequence, GX reports alignment information (coverage, GX score) for up to four species (identified by NCBI tax-ids), reporting a maximum of two species from the same division. Divisions are derived from NCBI BLAST divisions, with some aggregation (e.g., diptera→insect). FCS-GX then processes the alignment results to identify if they appear to originate from the division of the declared organism (primary-div), are likely contaminants, or fall into other categories.  
+FCS-GX’s cross-species aligner GX constructs initial alignments based on hashed k-mer (h-mer) matches where k-mers are modified to allow matches on similar sequences as you would expect to find between related species. The h-mer matches are extended through several rounds of refinement into cross-species alignments, and filtered and grouped by taxonomy. For each sequence, GX reports alignment information (coverage, GX score) for up to four species (identified by NCBI tax-ids), reporting a maximum of two species from the same division. Divisions are derived from NCBI BLAST divisions, with some aggregation (e.g. diptera→insect). FCS-GX then processes the alignment results to identify if they appear to originate from the division of the declared organism (primary-div), are likely contaminants, or fall into other categories.  
   
 The h-mers start with 56-mers and are modified to drop every third base (similar to the process for the discontiguous megablast); collapse purines (A and G) and pyrimidines (C and T) since transition-type changes are more biologically common than transversions; and use a minword approach to make the h-mers orientation-independent. The result is a 38-bit h-mer that is more likely to provide a cross-species match than a traditional 19 base k-mer. The h-mers for the screening database are generated with a 20 bp stride for eukaryotes and 10 bp for prokaryotes. The h-mers are mapped back to the original database sequences allowing for the construction and refinement of alignments between the query sequences and their hits in the screening database.  
   
@@ -258,7 +287,7 @@ The FCS-GX database is built from the following:
 1. representative RefSeq eukaryotes, excluding some assemblies from vertebrate groups with dense taxonomic coverage 
 1. RefSeq viruses
 1. RefSeq plasmids
-1. additional GenBank fungi, nematodes, protists, and algae (~500 genomes)
+1. additional GenBank fungi, nematodes, protists, and algae
 
 
 ### Known Issues 
@@ -269,12 +298,11 @@ We are continually reviewing and enhancing our code and database to optimize per
     * The presence of contaminants in the FCS-GX database  
     * A low representation of certain organisms in the database (e.g., sponges)
     * Novel contaminants that differ substantially from any known sequence included in the FCS-GX database
-    * High-copy contaminants that may be masked (e.g., viruses)
     * Repetitive sequences   
     * Known integrants (e.g., viruses or Wolbachia)  
     * Highly conserved sequences like rDNA or mtDNA that are also prone to be contaminants in the FCS-GX database
 2. Database downloads from the NCBI FTP site can take from 40 minutes up to several hours depending on bandwidth. When running FCS-GX locally, this is mitigated by saving a local copy of the files. For running in the cloud, we are currently exploring additional options for cloud storage to reduce download time to approximately 10 minutes, but this option may be subject to egress charges.
 3. Several steps are slow and lack efficient progress reports. These includes the following:
-    * After "(OK):download completed." appears, *run_fcsgenome* will copy the database files to the local path, if not already present. This may take 30-60 minutes, depending on system characteristics. You may monitor progress in a second shell, and check the presence and size of the download files.
+    * After "(OK):download completed." appears, *run_fcsgx* will copy the database files to the local path, if not already present. This may take 30-60 minutes, depending on system characteristics. You may monitor progress in a second shell, and check the presence and size of the download files.
     * After the docker run command ("'docker', 'run',...") appears, the GX aligner begins running, but currently lacks a progress indicator. You may monitor progress in a second shell, and check the presence and size of the "\* .taxonomy.rpt.tmp" file in the output directory.
 

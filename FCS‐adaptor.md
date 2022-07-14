@@ -1,21 +1,27 @@
+# FCS-adaptor
+FCS-adaptor detects adaptor and vector contamination in genome sequences. This tool is one module within the NCBI Foreign Contamination Screening (FCS) program suite.
 
-Foreign contamination screening (FCS)-adaptor is a VecScreen-based program to detect adaptor contamination in genomic sequences. This tool is one module within a larger NCBI FCS program suite. 
+FCS-adaptor operates in two main steps:
+1. BLAST alignment to reference database 
+1. Generate contaminant cleaning actions
 
-## System Prerequisites
-FCS-adaptor is available as a Docker image. Please ensure Docker is installed on your computer. If you are running FCS-adaptor on the Google Cloud Platform (GCP), any general-purpose host should be sufficient including a Cloud Shell virtual machine (VM).
+## Prerequisites
+1. FCS-adaptor is available as a **Docker** or **Singularity** image. Please ensure either Docker or Singularity is installed on your computer. 
+1. If you are running FCS-adaptor on the Google Cloud Platform (GCP), any general-purpose host such as e2-standard-2 (2 vCPUs, 4 GB) should be sufficient for execution.
+1. A genome assembly in FASTA format.
 
 ## Quickstart
 
-1. Log into your terminal and ensure Docker is installed.
+1. Log into your terminal and ensure Docker or Singularity is installed.
 
 1. Create a working directory such as the following:
    ```
-   mkdir fcsx
-   cd fcsx
+   mkdir fcsadaptor
+   cd fcsadaptor
    ```
 1. Get a copy of the run script:
    ```
-   curl https://github.com/ncbi/fcs/raw/main/dist/run_fcsadaptor.sh -o run_fcsadaptor.sh -L
+   curl https://github.com/ncbi/fcs/raw/main/dist/run_fcsadaptor.sh -o run_fcsadaptor.sh
    ```
 1. Change the permissions of the *_run_fcsadaptor.sh_*:
     ```
@@ -27,12 +33,17 @@ FCS-adaptor is available as a Docker image. Please ensure Docker is installed on
     ```
 1. Place your FASTA file inside the *_inputdir_* directory. You may also use this example FASTA file:
    ```
-   curl https://github.com/ncbi/fcs/raw/main/examples/fcsadaptor_prok_test.fa.gz -o ./inputdir/fcsadaptor_prok_test.fa.gz -L
+   curl https://github.com/ncbi/fcs/raw/main/examples/fcsadaptor_prok_test.fa.gz -o ./inputdir/fcsadaptor_prok_test.fa.gz
    ```
 
-1. From the *_fcsx_* directory, run the following command. Use either `--prok` or `--euk` depending on the input sequence organism domain:
+1. From the *_fcsadaptor_* directory, run the following command. Use either `--prok` or `--euk` depending on the input sequence organism domain.
+   - For **Docker**  
    ```
    ./run_fcsadaptor.sh --fasta-input ./inputdir/fcsadaptor_prok_test.fa.gz --output-dir ./outputdir --prok
+   ```
+   - For **Singularity**  
+   ```
+   ./run_fcsadaptor.sh --fasta-input ./inputdir/fcsadaptor_prok_test.fa.gz --output-dir ./outputdir --prok --container-engine=singularity --image=fcs-adaptor.sif
    ```
 
 1. Look inside *_outputdir_* for the output of the adaptor screen.
@@ -42,17 +53,17 @@ FCS-adaptor is available as a Docker image. Please ensure Docker is installed on
 After the program has sucessfully run, you will see the following files in the *_outputdir_*:
 ```
 av_screen.log
-cleaned_fasta/validated.fna_0.cleaned_fa
+cleaned_fasta/fcsadaptor_prok_test.fna
 combined.calls
 fcs.log
-fcs_report.txt
+fcs_adaptor_report.txt
 logs.jsonl
 pipeline_args.yaml
 skipped_trims.jsonl
 ```
-The output calls are placed in *_fcs_report.txt_* (tab delimited) and *_combined.calls_* (JSON formatted). The partially cleaned FASTA file is in *_cleaned_fasta/validated.fna_0.cleaned_fa_*.
+The output calls are placed in *_fcs_adaptor_report.txt_* (tab delimited) and *_combined.calls_* (JSON formatted). The cleaned FASTA file is in *_cleaned_fasta/fcsadaptor_prok_test.fna* (or the same name of your input FASTA in the *cleaned_fasta* directory).
 
-The *_fcs_report.txt_* lists the following:
+The *_fcs_adaptor_report.txt_* lists the following:
 * accessions of sequences with adaptor hits
 * lengths of these sequences
 * action required (“TRIM” or “EXCLUDE”)
@@ -83,7 +94,7 @@ run_av_screen_x
 run_av_screen_x
 $
 ```
-The output from this example (*_fcs_report.txt_*) should match this file: \
+The output from this example (*_fcs_adaptor_report.txt_*) should match this file: \
 https://github.com/ncbi/fcs/raw/main/examples/fcsadaptor_prok_test_output.txt
 
 
@@ -95,5 +106,13 @@ https://github.com/ncbi/fcs/raw/main/examples/fcsadaptor_prok_test_output.txt
 *  If more than 75% of the sequence matches the adaptors, the whole sequence is reported as “ACTION_EXCLUDE,” and is removed.
 *  If less than 200 bp of the sequence remains unmatched to the adaptors, the whole sequence is reported as “ACTION_EXCLUDE,” and is removed.
 
+
+## Known Issues
+We are continually reviewing and enhancing our code and database to optimize performance, accuracy, and user experience. However, users may occassionally experience the following known issues:
+
+1. We will add an option to mask or split FASTA based on internal adaptors.
+1. The reference database of adaptors and vectors is constructed as a nonredundant database. This means that a sequence may return hits to an adaptor or vector that was not used in the experiment but shares critical subsequences. Also, the full match to any individual adaptor or vector may not be reported if the database sequence is not stored as one contiguous piece.
+1. There may be a positive FCS-adaptor hit that does not represent true contamination. Matches may occur when there is a related biological element between the query sequence and a database sequence. See https://www.ncbi.nlm.nih.gov/tools/vecscreen/interpretation/#Identify for a list of exceptions that can cause false positive FCS-adaptor results. We are also working on refining screening thresholds for internal and terminal adaptor hits.
+1. The adaptor or vector sequence used in the experiment might not be in the FCS-adaptor reference database. The current list of database sequences can be found at https://www.ncbi.nlm.nih.gov/tools/vecscreen/uvcurrent/#Replist. Send suggestions for additional sequences to include in UniVec to the NCBI Foreign Contamination Screening Team (fcs@ncbi.nlm.nih.gov). 
 
 
