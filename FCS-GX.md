@@ -13,7 +13,9 @@ FCS-GX operates in five main steps:
 1. FCS-GX is available as a **Docker** or **Singularity** image. Please ensure either Docker or Singularity is installed on your terminal, and use Python 3.7 or higher to run FCS-GX.
 1. Technical requirements: a host with sufficient shared memory to hold the database and accessory files (approximately 460 GiB). Execution can utilize up to 48 CPU cores. A Google Cloud Platform (GCP) host such as n2-highmem-64 (64 vCPUs, 512 GB) is sufficient for execution. Optionally, sufficient disk space to save a local copy of the database files (approximately 460 GB) should avoid repeated downloads from NCBI's FTP site.
 1. A genome assembly in FASTA format.
-1. The tax-id of the organism.
+1. The tax-id of the organism.  
+  
+Note: FCS-GX can be run in GCP or AWS. Please see [Google Cloud wiki](https://github.com/ncbi/fcs/wiki/Google-Cloud) to get started on creating a GCP VM with Docker.
 
 
 ## Quickstart 
@@ -25,12 +27,12 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
 
 1. Retrieve the *run_fcsgx* script and an example FASTA file:   
     ```
-    curl -o run_fcsgx.py https://github.com/ncbi/fcs/raw/main/dist/run_fcsgx.py   
-    curl -o fcsgx_test.fa.gz https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.fa.gz
+    curl -LO https://github.com/ncbi/fcs/raw/main/dist/run_fcsgx.py
+    curl -LO https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.fa.gz
     ```
     For **Singularity**, retrieve this additional image file:  
     ```
-    curl -o fcsgx.sif https://ftp.ncbi.nlm.nih.gov/pub/murphyte/FCS/FCS-genome/singularity/gx-develop-latest.sif
+    curl https://ftp.ncbi.nlm.nih.gov/pub/murphyte/FCS/FCS-genome/singularity/gx-develop-latest.sif -Lo fcsgx.sif
     ```
 
 1. Create a shared memory space. Many use cases will require elevated privileges and assistance from system administrators. There are several administrative decisions to make at this point. The first is whether to create the shared memory in a permanent or temporary location, and the second is whether to use or avoid */dev/shm*. Thirdly, you may also avoid using shared memory altogether:  
@@ -111,7 +113,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
    Output content should match the example output found in the GitHub repository:  
    https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.6973.taxonomy.rpt  
    and  
-   https://github.com/ncbi/fcs/raw/main/examples//fcsgx_test.6973.fcs_genome_report.txt
+   https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.6973.fcs_gx_report.txt
 
 1. Apply *run_fcsgx.py* to additional genomes you wish to screen. Once you have finished screening, you may remove the database from shared memory:  
    ```
@@ -195,7 +197,7 @@ The output directory will contain the following files:
 * *< base>.taxonomy.rpt*  
 * *< base>.fcs_gx_report.txt*
 
-Please review the *< base>.fcs_gx_report.txt* output first. For more details on the *< base>.taxonomy.rpt*, please review the [Taxonomy Report Output](https://github.com/ncbi/fcs/wiki/Taxonomy-report) documentation.  
+Please review the *< base>.fcs_gx_report.txt* output first. For more details on the *< base>.taxonomy.rpt*, please review the [Taxonomy Report Output](https://github.com/ncbi/fcs/wiki/Taxonomy-report-Output) documentation.  
 
 
 

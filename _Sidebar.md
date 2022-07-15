@@ -8,4 +8,6 @@
 
 * [FCS-GX Taxonomy Report](https://github.com/ncbi/fcs/wiki/Taxonomy-Report-Output)
 
+* [Google Cloud set up](https://github.com/ncbi/fcs/wiki/Google-Cloud)
+
 * [Release Notes](https://github.com/ncbi/fcs/wiki/Release-Notes)
