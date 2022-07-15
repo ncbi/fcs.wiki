@@ -5,7 +5,10 @@
 
 The Google Cloud Platform (GCP) is where all of Google Cloud services are located and available via their console page. 
 You will be accessing the Compute Engine service on GCP to create a virtual machine (VM) instance. This guide will help you get started with a basic instance you can use to become familiar with the whole process. 
-Helpful tips on creating your sample instance are included below.   
+Helpful tips on creating your sample instance are included below.  
+  
+FCS-adaptor will work in Google Cloud Shell, but FCS-GX needs a bigger VM, therefore this document will focus on setting up a VM for FCS-GX.
+
   
 
 ## Sign-in and enter the GCP Console  

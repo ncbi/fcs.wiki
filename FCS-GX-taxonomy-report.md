@@ -1,4 +1,4 @@
-
+# Taxonomy Report Output <a name="taxonomy.rpt"></a>
 
 The initial report from FCS-GX is provided in the file **< basename of fasta file>.< tax-id provided>.taxonomy.rpt**. For more FCS-GX details and quickstart instructions, please review the [FCS-GX](https://github.com/ncbi/fcs/wiki/FCS-GX) documentation.
 
