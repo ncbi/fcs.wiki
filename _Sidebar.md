@@ -7,3 +7,5 @@
 * [FCS-GX](https://github.com/ncbi/fcs/wiki/FCS-GX)
 
 * [FCS-GX Taxonomy Report](https://github.com/ncbi/fcs/wiki/Taxonomy-Report-Output)
+
+* [Release Notes](https://github.com/ncbi/fcs/wiki/Release-Notes)
