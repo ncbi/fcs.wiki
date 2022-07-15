@@ -1,6 +1,6 @@
 # Table of Contents
 
-* [FCS tools](https://github.com/ncbi/fcs/wiki)
+* [FCS](https://github.com/ncbi/fcs/wiki)
 
 * [FCS-adaptor](https://github.com/ncbi/fcs/wiki/FCS-adaptor)
 
