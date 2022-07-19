@@ -11,7 +11,7 @@ FCS-GX operates in five main steps:
 ## Prerequisites 
 
 1. FCS-GX is available as a **Docker** or **Singularity** image. Please ensure either Docker or Singularity is installed on your terminal, and use Python 3.7 or higher to run FCS-GX.
-1. Technical requirements: a host with sufficient shared memory to hold the database and accessory files (approximately 460 GiB). Execution can utilize up to 48 CPU cores. A Google Cloud Platform (GCP) host such as n2-highmem-64 (64 vCPUs, 512 GB) is sufficient for execution. Optionally, sufficient disk space to save a local copy of the database files (approximately 460 GB) should avoid repeated downloads from NCBI's FTP site.
+1. Technical requirements: a host with sufficient shared memory to hold the database and accessory files (approximately 470 GiB). Execution can utilize up to 48 CPU cores. A Google Cloud Platform (GCP) host such as n2-highmem-64 (64 vCPUs, 512 GB) is sufficient for execution. Optionally, sufficient disk space to save a local copy of the database files (approximately 470 GB) should avoid repeated downloads from NCBI's FTP site.
 1. A genome assembly in FASTA format.
 1. The tax-id of the organism.  
   
@@ -46,7 +46,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
         ```  
         Paste the following line at the end of the *fstab* file:  
         ```
-        none	/dev/shm	tmpfs	defaults,size=460G	0	0
+        none	/dev/shm	tmpfs	defaults,size=470G	0	0
         ```  
         Save then remount:  
         ```
@@ -57,7 +57,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
         ```
         SHM_LOC=/mnt/ram0
         sudo mkdir -p "$SHM_LOC"  
-        sudo mount -t tmpfs -o size=460g tmpfs "$SHM_LOC"
+        sudo mount -t tmpfs -o size=470g tmpfs "$SHM_LOC"
         ```  
    * **Option 3:** As an alternative to using shared memory, you may set the path to:   
         ```
