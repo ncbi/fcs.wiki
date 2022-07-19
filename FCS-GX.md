@@ -32,7 +32,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
     ```
     For **Singularity**, retrieve this additional image file:  
     ```
-    curl https://ftp.ncbi.nlm.nih.gov/pub/murphyte/FCS/FCS-genome/singularity/gx-develop-latest.sif -Lo fcsgx.sif
+    curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/beta/gx-develop-latest.sif -Lo fcsgx.sif
     ```
 
 1. Create a shared memory space. Many use cases will require elevated privileges and assistance from system administrators. There are several administrative decisions to make at this point. The first is whether to create the shared memory in a permanent or temporary location, and the second is whether to use or avoid */dev/shm*. Thirdly, you may also avoid using shared memory altogether:  
@@ -92,11 +92,11 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
    - For **Singularity**:
        - Verify functionality by using a small *test-only* database:
          ```
-         python3 ./run_fcsgx.py --fasta ./fcsgx_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/test-only" --gx-db-disk ./gxdb --split-fasta --tax-id 6973 --container-engine=singularity --image=fcs-gx.sif
+         python3 ./run_fcsgx.py --fasta ./fcsgx_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/test-only" --gx-db-disk ./gxdb --split-fasta --tax-id 6973 --container-engine=singularity --image=fcsgx.sif
          ```  
        - For normal runs, use the complete *all* database:    
          ```
-         python3 ./run_fcsgx.py --fasta ./fcsgx_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 6973 --container-engine=singularity --image=fcs-gx.sif
+         python3 ./run_fcsgx.py --fasta ./fcsgx_test.fa.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 6973 --container-engine=singularity --image=fcsgx.sif
          ```  
    
    **Note:** Downloading and copying to shared memory may require extensive waits due to the large file sizes. These downloads and copies may be monitored with:  
