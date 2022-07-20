@@ -8,13 +8,13 @@ You will be accessing the Compute Engine service on GCP to create a virtual mach
 Helpful tips on creating your sample instance are included below.  
   
 FCS-adaptor will work in Google Cloud Shell, but FCS-GX needs a bigger VM, therefore this document will focus on setting up a VM for FCS-GX.
-
+  
   
 
 ## Sign-in and enter the GCP Console  
   
 Sign-in using your Google account: [GCP Console](https://console.cloud.google.com/compute/instances "GCP Console")  
-   
+     
 ## Launch a GCP Instance
 
    ### Create an Instance  
@@ -30,7 +30,7 @@ Sign-in using your Google account: [GCP Console](https://console.cloud.google.co
 
      There is a link provided on the right side of the page to view Google's most recent Compute Engine pricing.
   
-
+  
   
    ### Boot Disk 
    - Change the boot disk to 470G. This will be enough to store the *test-only* and the *all* db.  
@@ -39,7 +39,7 @@ Sign-in using your Google account: [GCP Console](https://console.cloud.google.co
    ### Save and Create
    - Click the **Create** button at the bottom.
   
-  
+    
 ## Connecting to an Instance  
 
 
@@ -51,9 +51,10 @@ gcloud compute ssh --zone "us-central1-a" "<instance name>"  --project "<project
 ```
 
 Once you are connected, you will be able to work in Unix-like command line environment.  
+  
 
+## Install Docker  
 
-## Install Docker
 You can now install Docker so you can run FCS-GX. To install Docker, follow the instructions on https://docs.docker.com/engine/install/debian/
 The steps required are:
 ```
@@ -86,14 +87,40 @@ Verify that you can run docker commands without sudo.
 ```
 docker run hello-world
 ```
+  
+## Run FCS-GX  
 
-## Run FCS-GX
 You can now follow the instructions in the [FCS-GX wiki](https://github.com/ncbi/fcs/wiki/FCS-GX).  
+  
+## Copying files to and from a VM  
+
+Before you delete a VM, you need to save your output files to your GCP bucket, and then to a local directory. You can do this using `gsutil`  
+To save to a bucket, do this from the VM:  
+```
+gsutil cp *.txt gs://my-bucket
+```  
+  
+To save to a local directory, do this from your local terminal:
+```
+gsutil cp gs://my-bucket/*.txt .
+```
+
+Similary, you can copy from your local directory to the bucket, and then to the VM. 
+
 
   
-  
-## Stopping your instance
+## Stopping your instance  
+
 Don't forget to STOP your instance after you finish your work! 
+  
+   
+## Useful resources  
+
+[Install the Google Cloud CLI](https://cloud.google.com/sdk/docs/install-sdk)  
+[Stop and start a VM](https://cloud.google.com/compute/docs/instances/stop-start-instance)  
+[Delete a VM](https://cloud.google.com/compute/docs/instances/deleting-instance)  
+[Copy files and objects](https://cloud.google.com/storage/docs/gsutil/commands/cp)  
 
 
 
+  
