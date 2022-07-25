@@ -43,7 +43,7 @@ FCS-adaptor operates in two main steps:
    ```
    - For **Singularity**  
    ```
-   ./run_fcsadaptor.sh --fasta-input ./inputdir/fcsadaptor_prok_test.fa.gz --output-dir ./outputdir --prok --container-engine=singularity --image=fcs-adaptor.sif
+   ./run_fcsadaptor.sh --fasta-input ./inputdir/fcsadaptor_prok_test.fa.gz --output-dir ./outputdir --prok --container-engine singularity --image fcs-adaptor.sif
    ```
 
 1. Look inside *_outputdir_* for the output of the adaptor screen.
