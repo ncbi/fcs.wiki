@@ -98,30 +98,30 @@ The sequences below demonstrate some example outputs from **taxonomy.rpt** for a
  1               2          3               4              5     6                          7               8       9               10              11      12
                                                                                             13              14      15              16              17      18
                                                                                             19              20      21              22              23      24
-                                                                                            25              26      27              28              29      30     31      32              33       34
+                                                                                            25              26      27              28              29      30     31      32            33       34
 
 #seq-id          seq-len    masked-len      cvg-by-all     sep1  tax-name-1                 tax-id-1        div-1   cvg-by-div-1    cvg-by-tax-1    score-1 sep2
                                                                                             tax-id-2        div-2   cvg-by-div-2    cvg-by-tax-2    score-2 sep3
                                                                                             tax-id-3        div-3   cvg-by-div-3    cvg-by-tax-3    score-3 sep4
-                                                                                            tax-id-4        div-4   cvg-by-div-4    cvg-by-tax-4    score-4 sep5    weight  result        div       div_pct_cvg
+                                                                                            tax-id-4        div-4   cvg-by-div-4    cvg-by-tax-4    score-4 sep5   weight  result        div       div_pct_cvg
 
 # example sequence identified as insect (expected)
 FARY01017106.1   14773      406             10195          |     Vanessa tameamea           334116          insects                 10094     9207    256   |
                                                                                             278856          insects                 10094     9238    235   |
                                                                                             241271          bony fishes             177       115     14    |
-                                                                                            3662            plants                  100       100     14    |       4       primary-div   insects   68
+                                                                                            3662            plants                  100       100     14    |      4       primary-div   insects   68
 
 # example Heliconius melpomene (a butterfly) sequence identified as an Enterobacter contaminant
-FARY01000050.1   15785      1592            15785          |     Enterobacter quasimori     2838947         prok|g-proteobacteria   15785   15740   561     |
-                                                                                            550             prok|g-proteobacteria   15785   15724   561     |
-                                                                                            32630           synthetic               15531   15531   479     |
-                                                                                            85692           plants                  2179    2169    78      |       3       contaminant    prok|g-proteobacteria   100
+FARY01000050.1   15785      1592            15785          |     Enterobacter quasimori     2838947         prok|g-proteobacteria   15785   15740     561   |
+                                                                                            550             prok|g-proteobacteria   15785   15724     561   |
+                                                                                            32630           synthetic               15531   15531     479   |
+                                                                                            85692           plants                  2179    2169      78    |       3      contaminant    prok|g-proteobacteria   100
 
 # conflicting results (this probably is a butterfly sequence for a chitinase, with bacteria homologs)
-FARY01021243.1   2942       0               2279           |      Vanessa tameamea          334116          insects                 2279    2068    110     |
-                                                                                            116150          insects                 2279    1945    110     |
-                                                                                            137545          prok|g-proteobacteria   1747    1618    75      |
-                                                                                            614             prok|g-proteobacteria   1747    1611    75      |       3       primary-div     insects  77
+FARY01021243.1   2942       0               2279           |      Vanessa tameamea          334116          insects                 2279    2068      110   |
+                                                                                            116150          insects                 2279    1945      110   |
+                                                                                            137545          prok|g-proteobacteria   1747    1618      75    |
+                                                                                            614             prok|g-proteobacteria   1747    1611      75    |       3      primary-div     insects  77
 
 ```
 

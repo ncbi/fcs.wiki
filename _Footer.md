@@ -1,2 +1,2 @@
-### Please create an Issue if you come across any problems.   
-### For other questions/comments, you can reach us at refseq-support@nlm.nih.gov
+### Please create an Issue if you encounter any problems.   
+### For all other questions or comments, please contact us at refseq-support@nlm.nih.gov

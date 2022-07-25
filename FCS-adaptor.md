@@ -7,7 +7,7 @@ FCS-adaptor operates in two main steps:
 
 ## Prerequisites
 1. FCS-adaptor is available as a **Docker** or **Singularity** image. Please ensure either Docker or Singularity is installed on your computer. 
-1. If you are running FCS-adaptor on the Google Cloud Platform (GCP), a Cloud Shell, or any general-purpose host such as e2-standard-2 (2 vCPUs, 4 GB) should be sufficient for execution.
+1. If you are running FCS-adaptor on the Google Cloud Platform (GCP), a Cloud Shell or any general-purpose host such as e2-standard-2 (2 vCPUs, 4 GB) should be sufficient for execution.
 1. A genome assembly in FASTA format.
 
 ## Quickstart
@@ -23,7 +23,7 @@ FCS-adaptor operates in two main steps:
    ```
    curl -LO https://github.com/ncbi/fcs/raw/main/dist/run_fcsadaptor.sh
    ```
-1. Change the permissions of the *_run_fcsadaptor.sh_*:
+1. Change the permissions of *_run_fcsadaptor.sh_*:
     ```
     chmod 755 run_fcsadaptor.sh
     ```
@@ -107,12 +107,17 @@ https://github.com/ncbi/fcs/raw/main/examples/fcsadaptor_prok_test_output.txt
 *  If less than 200 bp of the sequence remains unmatched to the adaptors, the whole sequence is reported as “ACTION_EXCLUDE,” and is removed.
 
 
-## Known Issues
-We are continually reviewing and enhancing our code and database to optimize performance, accuracy, and user experience. However, users may occassionally experience the following known issues:
+## Known Issues and Future Improvements
+We are continually reviewing and enhancing our code and database to optimize performance, accuracy, and user experience. Here are some of our future improvements, and some known issues that users may occassionally experience:
 
 1. We will add an option to mask or split FASTA based on internal adaptors.
+
 1. The reference database of adaptors and vectors is constructed as a nonredundant database. This means that a sequence may return hits to an adaptor or vector that was not used in the experiment but shares critical subsequences. Also, the full match to any individual adaptor or vector may not be reported if the database sequence is not stored as one contiguous piece.
-1. There may be a positive FCS-adaptor hit that does not represent true contamination. Matches may occur when there is a related biological element between the query sequence and a database sequence. See [here](https://www.ncbi.nlm.nih.gov/tools/vecscreen/interpretation/#Exceptions) for a list of exceptions that can cause false positive FCS-adaptor results. We are also working on refining screening thresholds for internal and terminal adaptor hits.
-1. The adaptor or vector sequence used in the experiment might not be in the FCS-adaptor reference database. Send suggestions for sequences to include in adaptor screening to refseq-support@nlm.nih.gov
+
+1. There may be a positive FCS-adaptor hit that does not represent true contamination. Matches may occur when there is a related biological element between the query sequence and a database sequence. See [here](https://www.ncbi.nlm.nih.gov/tools/vecscreen/interpretation/#Exceptions) for a list of exceptions that can cause false positive FCS-adaptor results. 
+
+1. We are also working on refining screening thresholds for internal and terminal adaptor hits.  
+
+1. The adaptor or vector sequence used in your experiment might not be in the FCS-adaptor reference database. Send suggestions for sequences to include in adaptor screening to **refseq-support@nlm.nih.gov**
 
 

@@ -1,4 +1,4 @@
-# Set up an instance on Google Cloud Platform (GCP)  
+# Setting up an instance on Google Cloud Platform (GCP)  
 
 
 ## Overview
@@ -11,11 +11,11 @@ FCS-adaptor will work in Google Cloud Shell, but FCS-GX needs a bigger VM, there
   
   
 
-## Sign-in and enter the GCP Console  
+## Signing in and entering the GCP Console  
   
 Sign-in using your Google account: [GCP Console](https://console.cloud.google.com/compute/instances "GCP Console")  
      
-## Launch a GCP Instance
+## Launching a GCP Instance
 
    ### Create an Instance  
    - Click the **Create Instance** button on the top header which will take you to the instance configuration page. 
@@ -26,15 +26,15 @@ Sign-in using your Google account: [GCP Console](https://console.cloud.google.co
 
    ### Machine Configuration  
    - Select n2 for Series and n2-highmem-64 for Machine type in the dropdown menus.  
-     Note that this is where you would change the CPU and RAM requirements for your instance.
+     **Note:** this is where you can change the CPU and RAM requirements for your instance.
 
-     There is a link provided on the right side of the page to view Google's most recent Compute Engine pricing.
+     A link is provided on the right side of the page to view Google's most recent Compute Engine pricing.
   
   
   
    ### Boot Disk 
    - Change the boot disk to 470G. This will be enough to store the *test-only* and the *all* db.  
-    Note that this is where you would change the amount of disk space to which you have access.
+    **Note:** this is where you can change the amount of disk space to which you have access.
     
    ### Save and Create
    - Click the **Create** button at the bottom.
@@ -45,17 +45,17 @@ Sign-in using your Google account: [GCP Console](https://console.cloud.google.co
 
 You will need to follow Google's guide [Connecting to instances](https://cloud.google.com/compute/docs/instances/connecting-to-instance "Connecting to Google instances") to connect to your instance.   
 
-The command your would run from your unix terminal looks like this:
+The command you will run from your Unix terminal looks like this:
 ```
 gcloud compute ssh --zone "us-central1-a" "<instance name>"  --project "<project name>"
 ```
 
-Once you are connected, you will be able to work in Unix-like command line environment.  
+Once you are connected, you will be able to work in a Unix-like command line environment.  
   
 
-## Install Docker  
+## Installing Docker  
 
-You can now install Docker so you can run FCS-GX. To install Docker, follow the instructions on https://docs.docker.com/engine/install/debian/
+You can now install Docker so you can run FCS-GX. To install Docker, follow the instructions on https://docs.docker.com/engine/install/debian/  
 The steps required are:
 ```
 sudo apt-get remove docker docker-engine docker.io containerd runc
@@ -88,7 +88,7 @@ Verify that you can run docker commands without sudo.
 docker run hello-world
 ```
   
-## Run FCS-GX  
+## Running FCS-GX  
 
 You can now follow the instructions in the [FCS-GX wiki](https://github.com/ncbi/fcs/wiki/FCS-GX).  
   
@@ -106,7 +106,6 @@ gsutil cp gs://my-bucket/*.txt .
 ```
 
 Similary, you can copy from your local directory to the bucket, and then to the VM. 
-
 
   
 ## Stopping your instance  

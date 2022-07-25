@@ -15,7 +15,7 @@ FCS-GX operates in five main steps:
 1. A genome assembly in FASTA format.
 1. The tax-id of the organism.  
   
-Note: FCS-GX can be run in GCP or AWS. Please see [Google Cloud wiki](https://github.com/ncbi/fcs/wiki/Google-Cloud) to get started on creating a GCP VM with Docker.
+**Note:** FCS-GX can be run in GCP or AWS. Please see [Google Cloud wiki](https://github.com/ncbi/fcs/wiki/Google-Cloud) to get started on creating a GCP VM with Docker.
 
 
 ## Quickstart 
@@ -32,10 +32,10 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
     ```
     For **Singularity**, retrieve this additional image file:  
     ```
-    curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/beta/gx-develop-latest.sif -Lo fcsgx.sif
+    curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/0.2.1/gx-develop-latest.sif -Lo fcsgx.sif
     ```
 
-1. Create a shared memory space. Many use cases will require elevated privileges and assistance from system administrators. There are several administrative decisions to make at this point. The first is whether to create the shared memory in a permanent or temporary location, and the second is whether to use or avoid */dev/shm*. Thirdly, you may also avoid using shared memory altogether:  
+1. Create a shared memory space. Many use cases will require elevated privileges and assistance from system administrators. There are several administrative decisions to make at this point. The first is whether to create the shared memory in a permanent or temporary location, and the second is whether to use or avoid */dev/shm*. Third, you may also avoid using shared memory altogether:  
    * **Option 1:** To create permanent shared memory at */dev/shm*, set an environment variable to the location:  
         ```
         SHM_LOC=/dev/shm
@@ -105,7 +105,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
    ls -hlt ${SHM_LOC}/gxdb
    ```  
    **Note:** If you are running this program on a dedicated machine such as a cloud VM, you may not require a backup of the database stored on disk. To skip making a local copy, simply omit the `--gx-db-disk` parameter.  
-   **Note:** There is an option to provide a manifest file which lists the paths to multiple fasta files using the option `--fasta <filename>.mft` 
+   **Note:** There is an option to provide a manifest file which lists the paths to multiple FASTA files using the option `--fasta <filename>.mft` 
 1. Inspect the output file:  
    ```
    head -n 5 gx_out/fcsgx_test.6973.taxonomy.rpt
@@ -260,7 +260,7 @@ The following steps will help you parse/interpret the *fcs_gx_report.txt* output
   grep -w EXCLUDE GCA_000222875.2.fcs_gx_report.txt | cut -f 1 | sort -u | wc -l
   ```
 
-  Retrieve the total number of basepairs marked as EXCLUDE:   
+  Retrieve the total number of base pairs marked as EXCLUDE:   
   ```
   grep -w EXCLUDE GCA_000222875.2.fcs_gx_report.txt | awk '{sum+=$3-$2+1}END{print sum}'
   ```
@@ -274,7 +274,7 @@ FCS-GX is a Python script that runs Docker images wrapping C++ and Python execut
   
 ### Method 
   
-FCS-GX’s cross-species aligner GX constructs initial alignments based on hashed k-mer (h-mer) matches where k-mers are modified to allow matches on similar sequences as you would expect to find between related species. The h-mer matches are extended through several rounds of refinement into cross-species alignments, and filtered and grouped by taxonomy. For each sequence, GX reports alignment information (coverage, GX score) for up to four species (identified by NCBI tax-ids), reporting a maximum of two species from the same division. Divisions are derived from NCBI BLAST divisions, with some aggregation (e.g. diptera→insect). FCS-GX then processes the alignment results to identify if they appear to originate from the division of the declared organism (primary-div), are likely contaminants, or fall into other categories.  
+The GX cross-species aligner constructs initial alignments based on hashed k-mer (h-mer) matches where k-mers are modified to allow matches on similar sequences as you would expect to find between related species. The h-mer matches are extended through several rounds of refinement into cross-species alignments, and filtered and grouped by taxonomy. For each sequence, GX reports alignment information (coverage, GX score) for up to four species (identified by NCBI tax-ids), reporting a maximum of two species from the same division. Divisions are derived from NCBI BLAST divisions, with some aggregation (e.g. diptera→insect). FCS-GX then processes the alignment results to identify if they appear to originate from the division of the declared organism (primary-div), are likely contaminants, or fall into other categories.  
   
 The h-mers start with 56-mers and are modified to drop every third base (similar to the process for the discontiguous megablast); collapse purines (A and G) and pyrimidines (C and T) since transition-type changes are more biologically common than transversions; and use a minword approach to make the h-mers orientation-independent. The result is a 38-bit h-mer that is more likely to provide a cross-species match than a traditional 19 base k-mer. The h-mers for the screening database are generated with a 20 bp stride for eukaryotes and 10 bp for prokaryotes. The h-mers are mapped back to the original database sequences allowing for the construction and refinement of alignments between the query sequences and their hits in the screening database.  
   
