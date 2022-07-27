@@ -67,7 +67,8 @@ pipeline_args.yaml
 skipped_trims.jsonl
 validate_fasta.txt
 ```
-The output calls are placed in *_fcs_adaptor_report.txt_* (tab delimited) and *_combined.calls.jsonl_* (JSON formatted). The cleaned FASTA file is in *_cleaned_sequences/fcsadaptor_prok_test.fa.gz_* (or the same name of your input FASTA in the *cleaned_sequences* directory).
+The output calls are placed in *_fcs_adaptor_report.txt_* (tab delimited) and *_combined.calls.jsonl_* (JSON formatted). The cleaned FASTA file is in *_cleaned_sequences/fcsadaptor_prok_test.fa.gz_* (or the same name of your input FASTA in the *cleaned_sequences* directory).  
+**Note:** Currently, if your input file was a compressed FASTA file, the output sequence file will have the same exact name, but the file will be uncompressed. We are working to fix this.  
 
 The *_fcs_adaptor_report.txt_* lists the following:
 * accessions of sequences with adaptor hits
