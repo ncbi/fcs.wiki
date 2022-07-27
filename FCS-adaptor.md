@@ -58,15 +58,16 @@ FCS-adaptor operates in two main steps:
 After the program has sucessfully run, you will see the following files in the *_outputdir_*:
 ```
 av_screen.log
-cleaned_fasta/fcsadaptor_prok_test.fna
-combined.calls
+cleaned_sequences/fcsadaptor_prok_test.fa.gz
+combined.calls.jsonl
 fcs.log
 fcs_adaptor_report.txt
 logs.jsonl
 pipeline_args.yaml
 skipped_trims.jsonl
+validate_fasta.txt
 ```
-The output calls are placed in *_fcs_adaptor_report.txt_* (tab delimited) and *_combined.calls_* (JSON formatted). The cleaned FASTA file is in *_cleaned_fasta/fcsadaptor_prok_test.fna* (or the same name of your input FASTA in the *cleaned_fasta* directory).
+The output calls are placed in *_fcs_adaptor_report.txt_* (tab delimited) and *_combined.calls.jsonl_* (JSON formatted). The cleaned FASTA file is in *_cleaned_sequences/fcsadaptor_prok_test.fa.gz* (or the same name of your input FASTA in the *cleaned_sequences* directory).
 
 The *_fcs_adaptor_report.txt_* lists the following:
 * accessions of sequences with adaptor hits
