@@ -230,7 +230,7 @@ The following table illustrates column numbers (first column) with corresponding
    * FIX: If a contaminant range is found in the middle of a sequence, it should either be hardmasked (converted to Ns) or split into two new sequences if it suggests misassembly. 
    * REVIEW: Some cases are suggestive of contamination, but should be examined further before taking action. 
 * Column 6: The taxonomic division assigned to the contaminant sequence by FCS-GX. 
-* Column 7: The percentage alignment coverage for the contaminant in the range indicated by the *start_pos* and *end_pos* columns. If the range is composed of multiple contigs separated by gaps, these gaps are ignored for computing coverage. Low coverage values often indicate contamination with novel organisms (e.g., novel genera of bacteria). FCS-GX is tuned for high specificity, even in cases of low reported coverage values. See [Known Issues](https://github.com/ncbi/fcs/wiki/FCS_GX_README#known-issues) for more details.
+* Column 7: The percentage alignment coverage for the contaminant in the range indicated by the *start_pos* and *end_pos* columns. If the range is composed of multiple contigs separated by gaps, these gaps are ignored for computing coverage. Low coverage values often indicate contamination with novel organisms (e.g., novel genera of bacteria). FCS-GX is tuned for high specificity, even in cases of low reported coverage values. See [Known Issues](https://github.com/ncbi/fcs/wiki/FCS-GX#known-issues) for more details.
 * Column 8: The taxonomic name of the top contaminant organism identified by FCS-GX; the actual contaminant may be from a related species.
 
 ### Example Outputs 
