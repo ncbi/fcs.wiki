@@ -95,33 +95,48 @@ The following table illustrates column numbers (first column) with corresponding
 The sequences below demonstrate some example outputs from **taxonomy.rpt** for a butterfly. The first sequence is insect. The second sequence is bacteria. While the third sequence is also insect, it has several weaker hits to bacteria.
 ```
 # column numbers
- 1               2          3                 4              5     6                        7           8                 9          10              11      12
-                                                                                            13              14      15              16              17      18
-                                                                                            19              20      21              22              23      24
-                                                                                            25              26      27              28              29      30     31      32            33       34
+ 1               2          3                 4              5     6                        7          8                       9             10              11      12
+                                                                                            13         14                      15            16              17      18
+                                                                                            19         20                      21            22              23      24
+                                                                                            25         26                      27            28              29      30      31         
+                                                                                                                                                                             32            
+                                                                                                                                                                             33
+                                                                                                                                                                             34
 
- #seq-id         seq-len    (xp,lc,co,n)-len  cvg-by-all     sep1  tax-name-1               tax-id-1    div-1             cvg-by-div-1  cvg-by-tax-1    score-1 sep-2
-                                                                                            tax-id-2        div-2   cvg-by-div-2    cvg-by-tax-2    score-2 sep3
-                                                                                            tax-id-3        div-3   cvg-by-div-3    cvg-by-tax-3    score-3 sep4
-                                                                                            tax-id-4        div-4   cvg-by-div-4    cvg-by-tax-4    score-4 sep5    weight     result          div                     div_pct_cvg
+ #seq-id         seq-len    (xp,lc,co,n)-len  cvg-by-all     sep1  tax-name-1               tax-id-1   div-1                   cvg-by-div-1  cvg-by-tax-1    score-1 sep2
+                                                                                            tax-id-2   div-2                   cvg-by-div-2  cvg-by-tax-2    score-2 sep3
+                                                                                            tax-id-3   div-3                   cvg-by-div-3  cvg-by-tax-3    score-3 sep4
+                                                                                            tax-id-4   div-4                   cvg-by-div-4  cvg-by-tax-4    score-4 sep5    weight
+                                                                                                                                                                             result
+                                                                                                                                                                             div
+                                                                                                                                                                             div_pct_cvg
 
 # example sequence identified as insect (expected)
-FARY01017106.1  14773       0,0,0,0          10677           |    Melitaea cinxia           113334     anml:insects            10376   9804    262          |  
-                                                                                            171605     anml:insects            10376   9375    250          |  
-                                                                                            2829486    fung:basidiomycetes     92      92      12           |  29144      anml:fishes             86      86      11           |  4          primary-div     anml:insects            70
+FARY01017106.1  14773       0,0,0,0          10677           |    Melitaea cinxia           113334     anml:insects            10376         9804            262      |  
+                                                                                            171605     anml:insects            10376         9375            250      |  
+                                                                                            2829486    fung:basidiomycetes     92            92              12       |  
+                                                                                            29144      anml:fishes             86            86              11       |       4
+                                                                                                                                                                              primary-div
+                                                                                                                                                                              anml:insects
+                                                                                                                                                                              70
 
 # example Heliconius melpomene (a butterfly) sequence identified as an Enterobacter contaminant
-FARY01000050.1  15785       0,0,0,0          15785           |    Enterobacter chengduensis 2494701    prok:g-proteobacteria   15785   15761   886          |  
-                                                                                            1812935    prok:g-proteobacteria   15785   15723   885          |  
-                                                                                                                                                            |
-                                                                                                                                                            |
-                                                                                            4          contaminant     prok:g-proteobacteria   100
+FARY01000050.1  15785       0,0,0,0          15785           |    Enterobacter chengduensis 2494701    prok:g-proteobacteria   15785         15761           886       |  
+                                                                                            1812935    prok:g-proteobacteria   15785         15723           885       |  
+                                                                                                                                                                       |
+                                                                                                                                                                       |      4          
+                                                                                                                                                                              contaminant     
+                                                                                                                                                                              prok:g-proteobacteria
+                                                                                                                                                                              100
 
 # conflicting results (this probably is a butterfly sequence for a chitinase, with bacteria homologs)
-FARY01021243.1  2942       0,0,0,0           2297            |    Vanessa cardui            171605     anml:insects            2297    2107    112          |  
-                                                                                            7111       anml:insects            2297    2062    110          |  
-                                                                                            614        prok:g-proteobacteria   1683    1614    75           |  2864872    prok:g-proteobacteria   1683    1668    74           |  
-                                                                                            4          primary-div     anml:insects            78
+FARY01021243.1  2942       0,0,0,0           2297            |    Vanessa cardui            171605     anml:insects            2297          2107            112       |  
+                                                                                            7111       anml:insects            2297          2062            110       |  
+                                                                                            614        prok:g-proteobacteria   1683          1614            75        |  
+                                                                                            2864872    prok:g-proteobacteria   1683          1668            74        |      4          
+                                                                                                                                                                              primary-div
+                                                                                                                                                                              anml:insects
+                                                                                                                                                                              78
 
 ```
 
