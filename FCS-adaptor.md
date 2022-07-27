@@ -43,6 +43,7 @@ FCS-adaptor operates in two main steps:
    ```
    - For **Singularity**  
    ```
+   curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/0.2.1/fcs-adaptor.0.2.1.sif -Lo fcs-adaptor.sif
    ./run_fcsadaptor.sh --fasta-input ./inputdir/fcsadaptor_prok_test.fa.gz --output-dir ./outputdir --prok --container-engine singularity --image fcs-adaptor.sif
    ```
 
