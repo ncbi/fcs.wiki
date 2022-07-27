@@ -42,10 +42,14 @@ FCS-adaptor operates in two main steps:
    ./run_fcsadaptor.sh --fasta-input ./inputdir/fcsadaptor_prok_test.fa.gz --output-dir ./outputdir --prok
    ```
    - For **Singularity**  
-   ```
-   curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/0.2.1/fcs-adaptor.0.2.1.sif -Lo fcs-adaptor.sif
-   ./run_fcsadaptor.sh --fasta-input ./inputdir/fcsadaptor_prok_test.fa.gz --output-dir ./outputdir --prok --container-engine singularity --image fcs-adaptor.sif
-   ```
+     - First _curl_ the **sif** image.
+      ```
+      curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/0.2.1/fcs-adaptor.0.2.1.sif -Lo fcs-adaptor.sif
+      ```
+     - Then run fcs-adaptor.
+      ```
+      ./run_fcsadaptor.sh --fasta-input ./inputdir/fcsadaptor_prok_test.fa.gz --output-dir ./outputdir --prok --container-engine singularity --image fcs-adaptor.sif
+      ```
 
 1. Look inside *_outputdir_* for the output of the adaptor screen.
 
