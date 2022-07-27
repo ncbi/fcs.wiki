@@ -53,14 +53,14 @@ The following table illustrates column numbers (first column) with corresponding
         CH476754.1~212640..216643
         CH476754.1~218504..255730
         ```
-   * A sequence with hits to multiple taxonomic divisions, making it a putative chimeric sequence. The seq-id includes the start and end for each chimeric range of the sequence formatted as ***~ ~start..end***.  
+   * A sequence with hits to multiple taxonomic divisions, making it a putative chimeric sequence. The seq-id includes the start and end for each chimeric range of the sequence formatted as ***~~start..end***.  
         ```
         #seq-id
         CR382124.1~~1164..1687942
         CR382124.1~~1694735..1696001
         ```
 
-   * A split sequence that is also chimeric. The seq-id includes ***~start..end~ ~substart..subend*** where the subranges are relative to the starting coordinate of the split sequence.
+   * A split sequence that is also chimeric. The seq-id includes ***~start..end~~substart..subend*** where the subranges are relative to the starting coordinate of the split sequence.
         ```
         #seq-id
         UYJD01000002.1~1709646..1813733~~5112..84751
