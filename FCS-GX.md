@@ -123,8 +123,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
 
 ## Usage Examples 
 
-You can run FCS-GX on an assembly by providing the FASTA file and a taxonomic identifier (tax-id). The appropriate tax-id for an organism can be retrieved from the NCBI Taxonomy website.  
-[https://www.ncbi.nlm.nih.gov/taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy)  
+You can run FCS-GX on an assembly by providing the FASTA file and a taxonomic identifier (tax-id). The appropriate tax-id for an organism can be retrieved from the [NCBI Taxonomy website](https://www.ncbi.nlm.nih.gov/taxonomy).  
 
 ```
 python3 ./run_fcsgx.py --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 508771 
@@ -197,7 +196,7 @@ The output directory will contain the following files:
 * *< base>.taxonomy.rpt*  
 * *< base>.fcs_gx_report.txt*
 
-Please review the *< base>.fcs_gx_report.txt* output first. For more details on the *< base>.taxonomy.rpt*, please review the [Taxonomy Report Output](https://github.com/ncbi/fcs/wiki/Taxonomy-report-Output) documentation.  
+Please review the *< base>.fcs_gx_report.txt* output first. For more details on the *< base>.taxonomy.rpt*, please review the [Taxonomy Report Output](https://github.com/ncbi/fcs/wiki/FCS-GX-taxonomy-report) documentation.  
 
 
 
