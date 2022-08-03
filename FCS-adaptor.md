@@ -44,7 +44,7 @@ FCS-adaptor operates in two main steps:
    - For **Singularity**  
      - First _curl_ the **sif** image.
       ```
-      curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/0.2.1/fcs-adaptor.0.2.1.sif -Lo fcs-adaptor.sif
+      curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/0.2.2/fcs-adaptor.0.2.2.sif -Lo fcs-adaptor.sif
       ```
      - Then run fcs-adaptor.
       ```
@@ -55,7 +55,7 @@ FCS-adaptor operates in two main steps:
 
 
 ## Output
-After the program has sucessfully run, you will see the following files in the *_outputdir_*:
+After the program has successfully run, you will see the following files in the *_outputdir_*:
 ```
 av_screen.log
 cleaned_sequences/fcsadaptor_prok_test.fa.gz
