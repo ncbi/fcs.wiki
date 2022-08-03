@@ -1,3 +1,11 @@
+### FCS 0.2.2: August 2, 2022
+
+#### FCS-adaptor
+- no updates
+
+#### FCS-GX
+- add support for no-internet copy of database files from local store to shared mem
+
 ### FCS 0.2.1: July 27, 2022
 
 #### FCS-adaptor
