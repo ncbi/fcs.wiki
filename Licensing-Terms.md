@@ -2,7 +2,7 @@
 
 ### NCBI FCS tools
 
-The NCBI FCS tool and other code authored by NCBI is a "United States
+This software authored by NCBI is a "United States
 Government Work" under the terms of the United States Copyright
 Act. It was written as part of the authors' official duties as United
 States Government employees and thus cannot be copyrighted. This
@@ -20,7 +20,3 @@ particular purpose.
 
 Please cite NCBI in any work or product based on this material.
 
-### Third-party tools
-
-The Docker and Singularity images contain third-party tools distributed under the
-licensing terms of the respective license holders.
