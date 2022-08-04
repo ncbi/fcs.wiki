@@ -11,3 +11,5 @@
 * [Google Cloud set up](https://github.com/ncbi/fcs/wiki/Google-Cloud)
 
 * [Release Notes](https://github.com/ncbi/fcs/wiki/Release-Notes)
+
+* [Licensing Terms](https://github.com/ncbi/fcs/wiki/Licensing-Terms)
