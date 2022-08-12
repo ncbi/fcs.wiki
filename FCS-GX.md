@@ -36,7 +36,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
     ```
 
 1. Create a shared memory space. Many use cases will require elevated privileges and assistance from system administrators. There are several administrative decisions to make at this point. The first is whether to create the shared memory in a permanent or temporary location, and the second is whether to use or avoid */dev/shm*. Third, you may also avoid using shared memory altogether:  
-   * **Option 1:** To create permanent shared memory at */dev/shm*, set an environment variable to the location:  
+   * **Option 1:** To create permanent shared memory at */dev/shm*, set an environment variable to the location, edit the *fstab* file, and then remount:  
         ```
         SHM_LOC=/dev/shm
         sudo sh -c 'echo "none /dev/shm tmpfs defaults,size=470G 0 0" >> /etc/fstab'
