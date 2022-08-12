@@ -107,6 +107,12 @@ gsutil cp gs://my-bucket/*.txt .
 
 Similary, you can copy from your local directory to the bucket, and then to the VM. 
 
+You can also transfer files without the need of the bucket. From you local terminal you can copy files to the VM, or from the VM to local directory:
+```
+gcloud compute scp test.txt username@instance_name:test.txt --zone=<zone>
+gcloud compute scp username@instance_name:test.txt ./testfromVM.txt --zone=<zone> 
+```
+
   
 ## Stopping your instance  
 
