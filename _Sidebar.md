@@ -10,7 +10,7 @@
 
 * [Google Cloud set up](https://github.com/ncbi/fcs/wiki/Google-Cloud)
 
-* [Amazon Cloud set up](https://github.com/ncbi/fcs/wiki/Amazon-Web-Services)
+* [Amazon Web Services set up](https://github.com/ncbi/fcs/wiki/Amazon-Web-Services)
 
 * [Release Notes](https://github.com/ncbi/fcs/wiki/Release-Notes)
 
