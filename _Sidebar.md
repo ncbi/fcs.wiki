@@ -8,9 +8,9 @@
 
 * [FCS-GX taxonomy report](https://github.com/ncbi/fcs/wiki/FCS-GX-taxonomy-report)
 
-* [Google Cloud set up](https://github.com/ncbi/fcs/wiki/Google-Cloud)
-
 * [Amazon Web Services set up](https://github.com/ncbi/fcs/wiki/Amazon-Web-Services)
+
+* [Google Cloud set up](https://github.com/ncbi/fcs/wiki/Google-Cloud)
 
 * [Release Notes](https://github.com/ncbi/fcs/wiki/Release-Notes)
 
