@@ -188,7 +188,17 @@ The output directory will contain the following files:
 
 Please review the *< base>.fcs_gx_report.txt* output first. For more details on the *< base>.taxonomy.rpt*, please review the [Taxonomy Report Output](https://github.com/ncbi/fcs/wiki/FCS-GX-taxonomy-report) documentation.  
 
+You can run FCS-GX with an environment variables file to control the number of CPUs used (GX_NUM_CORES) or to exclude alignments to particular tax-ids (GX_ALIGN_EXCLUDE_TAXA). Multiple tax-ids may be provided as a comma-separated list. Note this only works for bottom-level tax-ids explicitly in the database, e.g. setting GX_ALIGN_EXCLUDE_TAXA=33208 will not exclude all metazoan hits. 
 
+For example, to run a genome with 8 CPUs and excluding alignments to Toxoplasma gondii:   
+
+```
+cat env.txt
+GX_NUM_CORES=8
+GX_ALIGN_EXCLUDE_TAXA=5811
+
+python3 ./run_fcsgx.py --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "${SHM_LOC}/gxdb/all" --gx-db-disk ./gxdb --split-fasta --tax-id 508771 --env-file env.txt
+```
 
 ## Outputs 
 This section discusses the FCS-GX report output, several output examples, and how to interpret these outputs. 
