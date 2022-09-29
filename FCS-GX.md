@@ -32,7 +32,7 @@ This section contains step-by-step instructions on how to run FCS-GX using **Doc
     ```
     For **Singularity**, retrieve this additional image file:  
     ```
-    curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/0.2.2/fcs-gx.0.2.2.sif -Lo fcsgx.sif
+    curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/0.2.3/fcs-gx.0.2.3.sif -Lo fcsgx.sif
     ```
 
 1. Create a shared memory space. Many use cases will require elevated privileges and assistance from system administrators. There are several administrative decisions to make at this point. The first is whether to create the shared memory in a permanent or temporary location, and the second is whether to use or avoid */dev/shm*. Third, you may also avoid using shared memory altogether:  
