@@ -1,5 +1,5 @@
 # Setting up an instance on Amazon Web Services (AWS)  
-Amazon Elastic Compute Cloud (EC2) is the Amazon web service used to create and run virtual machines (VMs) in the cloud. AWS refers to these VMs as "instances". Both FCS-adaptor and FCS-GX can run in an AWS instance.
+Amazon Elastic Compute Cloud (EC2) is the Amazon web service used to create and run virtual machines (VMs) in the cloud. AWS refers to these VMs as "instances." Both FCS-adaptor and FCS-GX can run in an AWS instance.
 
 ## Overview
 The purpose of this guide is to show you how to set up a basic AWS instance to run FCS tools, and to provide helpful tips and troubleshooting suggestions.   
@@ -24,8 +24,8 @@ Under "Architecture," select **64bit (x86)**.
 
 ### Instance type:
 Select one of the free instances to start.   
-To run FCS-adaptor, select **t2.micro**.   
-To run FCS-GX, select **r6i.16xlarge (64 vCPU, 512 GiB memory)**.
+- To run FCS-adaptor, select **t2.micro**.   
+- To run FCS-GX, select **r6i.16xlarge (64 vCPU, 512 GiB memory)**.
 
 ### Key pair (login):
 Select your key pair credentials from the drop-down list. Make sure your selection is the same as the one you previously created.   
@@ -52,21 +52,19 @@ Select **Launch instance** in the right column.
 You should see a page that says "Success."
 
 ## Connecting to your instance
-Click on **View all instances** at the bottom of your screen. 
-You should see a list of instances.   
-Select the box to the left of your instance.   
-When your instance is ready, you should see the word "Running" next to it, and the **Connect** tab at the top of the screen should be clickable (i.e., it should not be greyed out).   
-Click on the **Connect** tab once it is ready (this may take a few minutes).   
-Proceed to the **SSH client** tab that provides instructions on how to use SSH to connect to your AWS instance.  
+- Click on **View all instances** at the bottom of your screen. You should see a list of instances.   
+- Select the box to the left of your instance.   
+- When your instance is ready, you should see the word "Running" next to it, and the **Connect** tab at the top of the screen should be clickable (i.e., it should not be greyed out).   
+- Click on the **Connect** tab once it is ready (this may take a few minutes).   
+- Proceed to the **SSH client** tab that provides instructions on how to use SSH to connect to your AWS instance.  
 This includes the following steps:   
-- Open an SSH client
-- Locate your *.pem* file. The key used to launch this instance is *xyz.pem*
-- Your key should not be publicly viewable:    
-  `chmod 400 xyz.pem`   
-- Connect to your instance using its Public DNS:   
-  `ssh -i "xyz.pem" ec2-user@ec2-1-234-56-78.us-east-2.compute.amazonaws.com`   
-
-You should now be logged in to your instance. 
+    - Open an SSH client
+    - Locate your *.pem* file. The key used to launch this instance is *xyz.pem*
+    - Your key should not be publicly viewable:    
+      `chmod 400 xyz.pem`   
+    - Connect to your instance using its Public DNS:   
+      `ssh -i "xyz.pem" ec2-user@ec2-1-234-56-78.us-east-2.compute.amazonaws.com`   
+- You should now be logged in to your instance. 
 
 ## Installing Docker
 To run FCS tools on your VM, please ensure Docker is installed in your AWS instance. For further information on Docker setup and integration with your AWS instance, please see Amazon's [container image help guide](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-container-image.html).    
@@ -99,8 +97,8 @@ scp -i _path_/youraws.pem  ec2-user@ec2-3-141-13-93.us-east-2.compute.amazonaws.
 
 ## Terminating your instance:   
 To terminate your instance, go to the list of instances on your AWS console.   
-Select the box to the left of your instance.   
-Click on the **Instance state** tab on the top right of your screen and click on **Terminate instance**. 
+- Select the box to the left of your instance.   
+- Click on the **Instance state** tab on the top right of your screen and click on **Terminate instance**. 
 
 
 ## Troubleshooting Docker-related issues
