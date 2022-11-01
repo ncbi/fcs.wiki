@@ -61,9 +61,9 @@ Click on **View all instances** at the bottom of your screen. You should see a l
     - Open an SSH client
     - Locate your *.pem* file. The key used to launch this instance is *xyz.pem*
     - Your key should not be publicly viewable:    
-      `chmod 400 xyz.pem`   
+    `chmod 400 xyz.pem`   
     - Connect to your instance using its Public DNS:   
-      `ssh -i "xyz.pem" ec2-user@ec2-1-234-56-78.us-east-2.compute.amazonaws.com`   
+    `ssh -i "xyz.pem" ec2-user@ec2-1-234-56-78.us-east-2.compute.amazonaws.com`   
 - You should now be logged in to your instance. 
 
 ## Installing Docker
