@@ -32,9 +32,9 @@ Select your key pair credentials from the drop-down list. Make sure your selecti
 **Note:** The first time you log in to AWS to create a VM, you will be required to download a *.pem* file to the local terminal directory from which you wish to connect to the AWS instance. To do so, please follow these steps: 
 - Click on **Create new key pair**.
 - Enter a key pair name that you can easily remember (e.g., one that includes your username).
-- For **Key pair type** select "RSA," and for **Private key file format** select ".pem." 
+- For **Key pair type** select "RSA," and for **Private key file format** select ".pem."   
 - Click on **Create key pair**.
-- Your *.pem* file will download to your computer.  
+- Your *.pem* file will download to your computer.   
 - Place the *.pem* file in a folder in the terminal from which you wish to connect to the AWS instance.
 
 ### Network settings:
