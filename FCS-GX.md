@@ -269,6 +269,27 @@ The following steps will help you parse/interpret the *fcs_gx_report.txt* output
   You can also replace "EXCLUDE" in the above commands with FIX, REVIEW, or TRIM to get corresponding values for these actions, respectively.  
 
 
+## Useful GX subcommands
+The sequences used to build the gx database are listed in the file *all.seq_info.tsv.gz* within the gxdb folder. From there, you can select the sequences of your choice, and then generate the fasta files using the following gx subcommand.  
+ - For Docker  
+ ```docker run --rm -it -v $PWD:/host -v /mnt/ram0/gxdb/:/db ncbi/fcs-gx gx get-fasta --input=/host/3col.txt --output=/host/3col_fa.out```  
+ - For Singularity  
+ ```singularity exec  --bind /mnt/ram0/gxdb/:/db --bind $PWD:/host fcsgx.sif gx get-fasta --db=/db/all.gxi --input=/host/3col.txt --output=/host/3col_fa.out```
+ 
+The input is a tab delimited 3 column file in the following format, along with the header:
+```
+cat 3col.txt 
+##[["GX locs",1,1]]
+NC_060925.1     .       .
+```
+
+To get the fasta for a specific set of coordinates, format your input file with the start and end coordinates in the 2nd and 3rd column, respectively:
+```
+##[["GX locs",1,1]]
+NC_060925.1     1       200
+```
+
+
 ## Technical Information 
 
 FCS-GX is a Python script that runs Docker images wrapping C++ and Python executables. The GX aligner is one such wrapped C++ binary that is used to process the query genome over multiple passes. The query is searched for repeats and aligned to the broad genomic database. The results are filtered and further processed using taxonomic information. The resulting output is then classified for contaminants using a Python script.  
