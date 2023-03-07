@@ -44,7 +44,7 @@ FCS-adaptor operates in two main steps:
    - For **Singularity**  
      - First _curl_ the **sif** image.
       ```
-      curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/0.3.0/fcs-adaptor.0.3.0.sif -Lo fcs-adaptor.sif
+      curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/latest/fcs-adaptor.sif -Lo fcs-adaptor.sif
       ```
      - Then run fcs-adaptor.
       ```
