@@ -283,7 +283,7 @@ cat env.txt
 GX_NUM_CORES=8
 GX_ALIGN_EXCLUDE_TAXA=5811
 
-python3 ./fcs.py screen genome --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "$LOCAL_DB/gxdb"   --tax-id 508771 --env-file env.txt --generate-logfile
+python3 ./fcs.py --env-file env.txt screen genome --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "$LOCAL_DB/gxdb" --tax-id 508771  --generate-logfile T
 ```
 **Note:** this only works for the exact tax-ids explicitly in the GX database. For instance, setting GX_ALIGN_EXCLUDE_TAXA=33208 will not exclude all metazoan hits.
 
