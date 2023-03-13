@@ -206,7 +206,8 @@ The EXCLUDEs and TRIMs will be removed, while the FIXes will be masked in the ou
 
 You can run FCS-GX on an assembly by providing the FASTA file and a taxonomic identifier (tax-id). The appropriate tax-id for an organism can be retrieved from the [NCBI Taxonomy website](https://www.ncbi.nlm.nih.gov/taxonomy).  
 
-```
+```  
+curl -LO https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/006/565/GCA_000006565.2_TGA4/GCA_000006565.2_TGA4_genomic.fna.gz  
 python3 ./fcs.py screen genome --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "$LOCAL_DB/gxdb"  --tax-id 508771  
 ```
 
