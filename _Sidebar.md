@@ -6,7 +6,7 @@
 
 * [FCS-GX](https://github.com/ncbi/fcs/wiki/FCS-GX)
 
-* [FCS-GX taxonomy report](https://github.com/ncbi/fcs/wiki/FCS-GX-taxonomy-report&target=_blank)
+* [FCS-GX taxonomy report](https://github.com/ncbi/fcs/wiki/FCS-GX-taxonomy-report)
 
 * <a href="https://github.com/ncbi/fcs-gx" target="_blank">FCS-GX source code</a>
 
