@@ -17,7 +17,7 @@ FCS-GX operates in five main steps:
 1. A genome assembly in FASTA format.
 1. The tax-id of the organism.  
   
-**Note:** FCS-GX can be run in AWS or GCP. Please see [Amazon Web Services wiki](https://github.com/ncbi/fcs/wiki/Amazon-Web-Services) or [Google Cloud wiki](https://github.com/ncbi/fcs/wiki/Google-Cloud) to get started on creating a VM with Docker. Visit [ncbi/fcs-gx repo](https://github.com/ncbi/fcs-gx) for source code.  
+**Note:** FCS-GX can be run in AWS or GCP. Please see [Amazon Web Services wiki](https://github.com/ncbi/fcs/wiki/Amazon-Web-Services) or [Google Cloud wiki](https://github.com/ncbi/fcs/wiki/Google-Cloud) to get started on creating a VM with Docker. Visit <a href="https://github.com/ncbi/fcs-gx" target="_blank">ncbi/fcs-gx repo</a> for source code.  
 
 ## Quickstart
 
