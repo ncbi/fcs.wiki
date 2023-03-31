@@ -49,9 +49,9 @@ This section contains step-by-step instructions on how to run FCS-GX.
 
   #### For Cloud users:  
 
-   's5cmd' is a very fast downloading tool for S3 objects. GX database is available as S3 objects in us-east-1 region. It takes ~5 minutes to download the entire GX database using this tool in a cloud VM (e.g., n2d-highmem-64 in us-central1-a or r6i.24xlarge in us-east-2).  
+   s5cmd is a very fast downloading tool for S3 objects. The GX database is available as S3 objects in the us-east-1 region. It takes approximately five minutes to download the entire GX database using this tool in a cloud VM (e.g., n2d-highmem-64 in us-central1-a, or r6i.24xlarge in us-east-2). A copy of the GX-database is hosted on Amazon Web Services (AWS) under the Open Data Sponsorship Program ([ODP](https://aws.amazon.com/opendata/open-data-sponsorship-program/)) with support from NIH’s Science and Technology Research Infrastructure for Discovery, Experimentation, and Sustainability ([STRIDES](https://datascience.nih.gov/strides)) initiative. For more information, please refer to the [Registry of Open Data on AWS](https://registry.opendata.aws/ncbi-fcs-gx/). To download the GX database, do the following: 
    
-   1. Download and install 's5cmd':  
+   1. Download and install s5cmd:  
       ```
       curl -LO https://github.com/peak/s5cmd/releases/download/v2.0.0/s5cmd_2.0.0_Linux-64bit.tar.gz
       tar -xvf s5cmd_2.0.0_Linux-64bit.tar.gz
@@ -64,7 +64,7 @@ This section contains step-by-step instructions on how to run FCS-GX.
       sudo mount -t tmpfs tmpfs /my_tmpfs -o size=470G
       ```
    
-   1. Copy the GX test database from S3 bucket to tmpfs:  
+   1. Copy the GX test database from the S3 bucket to tmpfs:  
       ```
       ./s5cmd  --no-sign-request cp  --part-size 50  --concurrency 50 s3://ncbi-fcs-gx/gxdb/test-only/test-only.* /my_tmpfs/test-only/
       ```    
@@ -206,7 +206,7 @@ The EXCLUDEs and TRIMs will be removed, while the FIXes will be masked in the ou
 
 You can run FCS-GX on an assembly by providing the FASTA file and a taxonomic identifier (tax-id). The appropriate tax-id for an organism can be retrieved from the [NCBI Taxonomy website](https://www.ncbi.nlm.nih.gov/taxonomy).  
 
-```  
+```
 curl -LO https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/006/565/GCA_000006565.2_TGA4/GCA_000006565.2_TGA4_genomic.fna.gz  
 python3 ./fcs.py screen genome --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "$LOCAL_DB/gxdb"  --tax-id 508771  
 ```
@@ -284,7 +284,7 @@ cat env.txt
 GX_NUM_CORES=8
 GX_ALIGN_EXCLUDE_TAXA=5811
 
-python3 ./fcs.py --env-file env.txt screen genome --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "$LOCAL_DB/gxdb" --tax-id 508771  --generate-logfile T
+python3 ./fcs.py --env-file env.txt screen genome --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "$LOCAL_DB/gxdb" --tax-id 508771 --generate-logfile T
 ```
 **Note:** this only works for the exact tax-ids explicitly in the GX database. For instance, setting GX_ALIGN_EXCLUDE_TAXA=33208 will not exclude all metazoan hits.
 

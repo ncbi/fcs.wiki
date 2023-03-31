@@ -82,7 +82,7 @@ docker info
 ```
 
 ## Running FCS tools
-To run the FCS tools on your VM, please follow the instructions under [FCS-adaptor](https://github.com/ncbi/fcs/wiki/FCS-adaptor) or [FCS-GX](https://github.com/ncbi/fcs/wiki/FCS-GX).   
+To run FCS tools on your VM, please follow the instructions under [FCS-adaptor](https://github.com/ncbi/fcs/wiki/FCS-adaptor) or [FCS-GX](https://github.com/ncbi/fcs/wiki/FCS-GX). For FCS-GX, we recommend copying the database with s5cmd to minimize VM setup time.    
 Once you are done, please copy your files to your AWS bucket or to your local directory. 
 
 ## Copying files
