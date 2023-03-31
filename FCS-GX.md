@@ -1,4 +1,6 @@
-# FCS-GX
+<base target="_blank">
+
+# FCS-GX  
 FCS-GX detects contamination from foreign organisms in genome sequences. This tool is one module within the NCBI Foreign Contamination Screening (FCS) program suite.
 
 FCS-GX operates in five main steps:
