@@ -327,7 +327,7 @@ The following table illustrates column numbers (first column) with corresponding
 The output below demonstrates some examples from the *fcs_gx_report.txt* output: 
  
 ```
-#seq_id      start_pos   end_pos   length   action    div               agg_cont_cov   top_tax_name 
+#seq_id      start_pos   end_pos   seq_len  action    div               agg_cont_cov   top_tax_name 
 
 DS028646.1   1           43771     43771    EXCLUDE   prok|firmicutes   97             Paenibacillus yonginensis 
 
