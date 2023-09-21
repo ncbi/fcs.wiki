@@ -303,7 +303,7 @@ The following table illustrates column numbers (first column) with corresponding
 1:      seq_id        AABL01002868.1 
 2:      start_pos     1 
 3:      end_pos       3228 
-4:      length        3228 
+4:      seq_len       3228 
 5:      action        EXCLUDE 
 6:      div           prok|g-proteobacteria 
 7:      agg_cont_cov  100 
