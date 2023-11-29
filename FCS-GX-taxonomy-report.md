@@ -34,7 +34,7 @@ The following table illustrates column numbers (first column) with corresponding
 28:     cvg-by-tax-4     8406
 29:     score-4          223
 30:     sep5             |
-31:     weight           4
+31:     reserved         n/a
 32:     result           primary-div
 33:     div              fung:ascomycetes
 34:     div_pct_cvg      93
@@ -70,7 +70,7 @@ The following table illustrates column numbers (first column) with corresponding
 * Columns 2 and 3: The seq-len (sequence length) and masked-len (masked length) representing the length of the sequence (whole, split, or chimeric) and the masked length of the sequence, respectively. The masked length is a comma-separated tuple corresponding to regions masked on four tracks: transposons (xp), low-complexity (lc), highly-conserved regions (co), Ns (n).
 * Column 4: The cvg-by-all representing the total alignment length found from all sequences in the FCS-GX database.
 * Columns 6-30: The alignment information for a maximum of four sets of tax-ids along with their divisions. FCS-GX prints the taxonomic name (see column 6) for the first set. It also prints the tax-id, division (derived from the “BLAST name” divisions in taxonomy), total alignment length from the division hits or just the specified tax-id, and a score for all four sets. FCS-GX returns information for a maximum of two tax-ids from the same division.
-* Column 31: The sequence weight
+* Column 31: reserved column
 * Column 32: FCS-GX result. This result can be any one of the following:
 
     | Result | Description |
@@ -106,7 +106,7 @@ The sequences below demonstrate some example outputs from **taxonomy.rpt** for a
  #seq-id         seq-len    (xp,lc,co,n)-len  cvg-by-all     sep1  tax-name-1               tax-id-1   div-1                   cvg-by-div-1  cvg-by-tax-1    score-1 sep2
                                                                                             tax-id-2   div-2                   cvg-by-div-2  cvg-by-tax-2    score-2 sep3
                                                                                             tax-id-3   div-3                   cvg-by-div-3  cvg-by-tax-3    score-3 sep4
-                                                                                            tax-id-4   div-4                   cvg-by-div-4  cvg-by-tax-4    score-4 sep5    weight
+                                                                                            tax-id-4   div-4                   cvg-by-div-4  cvg-by-tax-4    score-4 sep5    reserved
                                                                                                                                                                              result
                                                                                                                                                                              div
                                                                                                                                                                              div_pct_cvg
@@ -115,7 +115,7 @@ The sequences below demonstrate some example outputs from **taxonomy.rpt** for a
 FARY01017106.1  14773       0,0,0,0          10677           |    Melitaea cinxia           113334     anml:insects            10376         9804            262      |  
                                                                                             171605     anml:insects            10376         9375            250      |  
                                                                                             2829486    fung:basidiomycetes     92            92              12       |  
-                                                                                            29144      anml:fishes             86            86              11       |       4
+                                                                                            29144      anml:fishes             86            86              11       |       n/a
                                                                                                                                                                               primary-div
                                                                                                                                                                               anml:insects
                                                                                                                                                                               70
@@ -124,7 +124,7 @@ FARY01017106.1  14773       0,0,0,0          10677           |    Melitaea cinxi
 FARY01000050.1  15785       0,0,0,0          15785           |    Enterobacter chengduensis 2494701    prok:g-proteobacteria   15785         15761           886       |  
                                                                                             1812935    prok:g-proteobacteria   15785         15723           885       |  
                                                                                                                                                                        |
-                                                                                                                                                                       |      4          
+                                                                                                                                                                       |      n/a          
                                                                                                                                                                               contaminant     
                                                                                                                                                                               prok:g-proteobacteria
                                                                                                                                                                               100
@@ -133,7 +133,7 @@ FARY01000050.1  15785       0,0,0,0          15785           |    Enterobacter c
 FARY01021243.1  2942       0,0,0,0           2297            |    Vanessa cardui            171605     anml:insects            2297          2107            112       |  
                                                                                             7111       anml:insects            2297          2062            110       |  
                                                                                             614        prok:g-proteobacteria   1683          1614            75        |  
-                                                                                            2864872    prok:g-proteobacteria   1683          1668            74        |      4          
+                                                                                            2864872    prok:g-proteobacteria   1683          1668            74        |      n/a          
                                                                                                                                                                               primary-div
                                                                                                                                                                               anml:insects
                                                                                                                                                                               78

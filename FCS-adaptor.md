@@ -114,6 +114,16 @@ https://github.com/ncbi/fcs/raw/main/examples/fcsadaptor_prok_test_output.txt
 *  If less than 200 bp of the sequence remains unmatched to the adaptors, the whole sequence is reported as “ACTION_EXCLUDE,” and is removed.
 
 
+## Remove the Contaminant Sequences  
+
+The *cleaned_sequences/fcsadaptor_prok_test.fa.gz* contains the cleaned FASTA where whole contaminant sequences ("ACTION_EXCLUDE"), or adaptors from either ends of sequences are removed. Alternatively, you may also clean the original input FASTA using the following command:
+   ```
+   zcat ./inputdir/fcsadaptor_prok_test.fa.gz | python3 ./fcs.py clean genome --action-report ./outputdir/fcs_adaptor_report.txt --output clean.fasta --contam-fasta-out contam.fasta
+   ```      
+The "ACTION_EXCLUDEs" and "ACTION_TRIMs" from the sequence ends will be removed while the "ACTION_TRIMs" from within the sequence will be split into multiple sequences in the output file *clean.fasta*. The "ACTION_EXCLUDEs" are saved in a different file *contam.fasta*.   
+
+If you wish to mask the adaptor hit sites instead of splitting a sequence into multiple sequences, you can edit the "ACTION_TRIM" to "FIX" in the adaptor report file and carry out the above command. 
+
 ## Known Issues and Future Improvements
 We are continually reviewing and enhancing our code and database to optimize performance, accuracy, and user experience. Here are some of our future improvements, and some known issues that users may occassionally experience:
 
@@ -122,5 +132,3 @@ We are continually reviewing and enhancing our code and database to optimize per
 1. There may be a positive FCS-adaptor hit that does not represent true contamination. Matches may occur when there is a related biological element between the query sequence and a database sequence. See [here](https://www.ncbi.nlm.nih.gov/tools/vecscreen/interpretation/#Exceptions) for exceptions that can cause false positive FCS-adaptor results. 
 
 1. The adaptor or vector sequence used in your experiment might not be in the FCS-adaptor reference database. In addition, FCS-adaptor does not currently support the identification of barcode sequences used in multiplexing kits. Send suggestions for sequences to include in adaptor screening to **refseq-support@nlm.nih.gov**
-
-

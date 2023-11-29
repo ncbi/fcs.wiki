@@ -189,19 +189,22 @@ If you see differences in the files, you can run 'db get' with the same paramete
    head gx_out/fcsgx_test.fa.6973.fcs_gx_report.txt
    ```  
    The output format should match the example output found in the GitHub repository:  
-   [https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.6973.taxonomy.rpt](https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.6973.taxonomy.rpt)  
+   [https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.fa.6973.taxonomy.rpt](https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.fa.6973.taxonomy.rpt)  
    and  
-   [https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.6973.fcs_gx_report.txt](https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.6973.fcs_gx_report.txt)  
+   [https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.fa.6973.fcs_gx_report.txt](https://github.com/ncbi/fcs/raw/main/examples/fcsgx_test.fa.6973.fcs_gx_report.txt)  
    **Note:** Minor differences in output content are expected with code and database changes.  
 
 
 ### E. Remove the contaminant sequences  
 
-Once you have generated the action report file, examined it, and are ready to remove or mask the contaminant sequences and regions, you can perform the following command to remove the contaminant sequences:    
+Once you have generated the action report file, examined it, and are ready to remove or mask the contaminant sequences and regions, you may perform the following command:    
    ```
    zcat fcsgx_test.fa.gz | python3 ./fcs.py clean genome --action-report ./gx_out/fcsgx_test.fa.6973.fcs_gx_report.txt --output clean.fasta --contam-fasta-out contam.fasta
    ```      
-The EXCLUDEs and TRIMs will be removed, while the FIXes will be masked in the output file *clean.fasta*. The EXCLUDEs are saved in a different file *contam.fasta*.      
+The "EXCLUDEs" (whole sequences) and "TRIMs" (beginning or end sequence ranges) will be removed, while the "FIXes" (internal ranges) will be masked in the output file *clean.fasta*. The "EXCLUDEs" are saved in a different file *contam.fasta*.  
+
+If you wish to split a sequence into multiple sequences instead of masking it, you can edit the "FIX" action to "SPLIT" in the action report file and carry out the above command. 
+
 
 
 ## Usage Examples 
@@ -227,15 +230,16 @@ gx-div    : prst:alveolates
 w/same-tax: True
 bin-dir   : /app/bin
 gx-db     : /app/db/gxdb/gxdb/all.gxi
-gx-ver    : Feb  7 2023 16:04:40; git:v0.3.0-206-g07c0887
+gx-ver    : Mar 10 2023 15:34:33; git:v0.4.0-3-g8096f62
 output    : /output-volume//GCA_000006565.2_TGA4_genomic.fna.508771.taxonomy.rpt
 
 --------------------------------------------------------------------
 
 Collecting masking statistics...
-Collected masking stats:  0.0656724 Gbp; 3.79881s; 17.2876 Mbp/s. Baseline: 1.13296
+Collected masking stats:  0.0656724 Gbp; 2.32974s; 28.1887 Mbp/s. Baseline: 1.13296
 
-Processed 2511 queries, 65.5212Mbp in 6.26893s. (10.4517Mbp/s); num-jobs:653
+63.2MiB 0:00:19 [3.21MiB/s] [3.21MiB/s] [======================================================================================================================] 101%            
+Processed 2511 queries, 65.5212Mbp in 9.53045s. (6.87494Mbp/s); num-jobs:653
 Asserted div               : prst:alveolates
 Inferred primary-divs      : ['prst:alveolates']
 Corrected primary-divs     : ['prst:alveolates']
@@ -251,11 +255,11 @@ fcs_gx_report.txt contamination summary:
                                ----- ----------
 TOTAL                            321     226690
 -----                          ----- ----------
-anml:primates                    284     170275
+anml:primates                    282     169672
 anml:nematodes                    34      55025
+virs:eukaryotic viruses            3        819
 anml:rodents                       1        639
 fung:basidiomycetes                1        535
-virs:eukaryotic viruses            1        216
 
 --------------------------------------------------------------------
 
@@ -267,7 +271,7 @@ TOTAL                            321     226690
 -----                          ----- ----------
 EXCLUDE                          321     226690
 
---------------------------------------------------------------------
+--------------------------------------------------------------------  
 ```
 The output directory will contain the following files:  
 
@@ -280,7 +284,12 @@ Please review the *< base>.fcs_gx_report.txt* output first. For more details on 
 
 ## Environment Variables 
 
-You can run FCS-GX with an environment variables file to control the number of CPUs used (GX_NUM_CORES) or to exclude alignments to particular tax-ids (GX_ALIGN_EXCLUDE_TAXA). Multiple tax-ids may be provided as a comma-separated list. For example, to run a genome with an 8-core CPU and excluding alignments to Toxoplasma gondii, use the following:   
+You can utilize environment variables to control some of the features in FCS-GX.
+- GX_NUM_CORES controls the number of CPU cores.
+- GX_ALIGN_EXCLUDE_TAXA excludes alignment to particular tax-ids. Multiple tax-ids may be provided as a comma-separated list. (**Note:** this only works for the exact tax-ids explicitly in the GX database. For instance, setting this variable to 33208 will not exclude all metazoan hits.)
+- GX_EXTRA_CONTAM_DIVS identifies additional contaminants for a given gx-division when screening a metagenome. Multiple gx-divisions may be provided as a comma-separated list.   
+
+For example, to run a genome with an 8-core CPU and excluding alignments to Toxoplasma gondii, use the following:   
 ```
 cat env.txt
 GX_NUM_CORES=8
@@ -288,7 +297,14 @@ GX_ALIGN_EXCLUDE_TAXA=5811
 
 python3 ./fcs.py --env-file env.txt screen genome --fasta ./GCA_000006565.2_TGA4_genomic.fna.gz --out-dir ./gx_out/ --gx-db "$LOCAL_DB/gxdb" --tax-id 508771 --generate-logfile T
 ```
-**Note:** this only works for the exact tax-ids explicitly in the GX database. For instance, setting GX_ALIGN_EXCLUDE_TAXA=33208 will not exclude all metazoan hits.
+
+To run a metagenome to identify additional contaminants from "anml:insect" division, use the following:
+```
+cat env.txt
+GX_EXTRA_CONTAM_DIVS="anml:insects"
+
+python3 ./fcs.py --env-file env.txt screen genome --fasta ../GCA_022076465.1_ASM2207646v1_genomic.fna.gz --tax-id=1163772 --out-dir ./gx_out/ --gx-db "$LOCAL_DB/gxdb" --generate-logfile T
+```
 
 ## Outputs 
 This section discusses the FCS-GX report output, several output examples, and how to interpret these outputs. 
@@ -300,14 +316,14 @@ A final report of recommended actions from FCS-GX is provided in the file *< bas
 The following table illustrates column numbers (first column) with corresponding column headers (second column): 
 
 ```
-1:      seq_id        AABL01002868.1 
+1:      seq_id        KE138932.1 
 2:      start_pos     1 
-3:      end_pos       3228 
-4:      seq_len       3228 
+3:      end_pos       3819 
+4:      seq_len       3819 
 5:      action        EXCLUDE 
-6:      div           prok|g-proteobacteria 
+6:      div           anml:nematodes 
 7:      agg_cont_cov  100 
-8:      top_tax_name  Methylococcus capsulatus str. Bath 
+8:      top_tax_name  Brugia malayi 
 ```
 
 * Column 1: A seq-id (sequence ID) for a whole sequence, as found in the input FASTA. 
