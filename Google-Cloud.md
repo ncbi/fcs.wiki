@@ -75,8 +75,8 @@ You can now install Docker to run FCS-GX.
    docker run hello-world
    ```
   
-## Running FCS-GX  
-To run FCS-GX, you can now simply follow the instructions under the [FCS-GX quickstart guide](https://github.com/ncbi/fcs/wiki/FCS-GX).   
+## Running FCS tools
+To run FCS tools on your VM, please follow the instructions under [FCS-adaptor](https://github.com/ncbi/fcs/wiki/FCS-adaptor-quickstart) or [FCS-GX](https://github.com/ncbi/fcs/wiki/FCS-GX-quickstart). Once you are done, please copy your files to your GCPbucket or to your local directory. 
 
 
 ## Copying files to and from a VM  

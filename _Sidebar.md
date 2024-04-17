@@ -1,21 +1,28 @@
 # Table of Contents
 
-* [FCS](https://github.com/ncbi/fcs/wiki)
+* [FCS Wiki Home](https://github.com/ncbi/fcs/wiki)
 
-* [FCS-adaptor](https://github.com/ncbi/fcs/wiki/FCS-adaptor)
+* **FCS-adaptor**
 
-* [FCS-GX](https://github.com/ncbi/fcs/wiki/FCS-GX)
+  - [Quickstart](https://github.com/ncbi/fcs/wiki/FCS-adaptor-quickstart)
+  - [Input](https://github.com/ncbi/fcs/wiki/FCS-adaptor-input)
+  - [Output](https://github.com/ncbi/fcs/wiki/FCS-adaptor-output)
+  - [Troubleshooting](https://github.com/ncbi/fcs/wiki/FCS-adaptor-troubleshooting)
 
-* [FCS-GX taxonomy report](https://github.com/ncbi/fcs/wiki/FCS-GX-taxonomy-report)
+* **FCS-GX**
 
-* <a href="https://github.com/ncbi/fcs-gx" target="_blank">FCS-GX source code repo link</a>
+  - [Quickstart](https://github.com/ncbi/fcs/wiki/FCS-GX-quickstart)
+  - [Input](https://github.com/ncbi/fcs/wiki/FCS-GX-input)
+  - [Output](https://github.com/ncbi/fcs/wiki/FCS-GX-output)
+  - [Troubleshooting](https://github.com/ncbi/fcs/wiki/FCS-GX-troubleshooting)
 
-* <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-024-03198-7" target="_blank">FCS-GX paper in Genome Biology</a>  
+* **Setting up FCS in the cloud**
+  - [Amazon Web Services](https://github.com/ncbi/fcs/wiki/Amazon-Web-Services)
+  - [Google Cloud](https://github.com/ncbi/fcs/wiki/Google-Cloud)
 
+  * **FCS in Galaxy**
 
-* [Amazon Web Services set up](https://github.com/ncbi/fcs/wiki/Amazon-Web-Services)
-
-* [Google Cloud set up](https://github.com/ncbi/fcs/wiki/Google-Cloud)
+  - [Tutorial](https://training.galaxyproject.org/training-material/topics/sequence-analysis/tutorials/ncbi-fcs/tutorial.html)
 
 * [Licensing Terms](https://github.com/ncbi/fcs/wiki/Licensing-Terms)
 
