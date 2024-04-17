@@ -1,7 +1,5 @@
 <base target="_blank">
 
-# FCS-GX Output
-
 Expected outputs for `fcs.py screen genome`:
 
 * [FCS-GX summary report](#fcs-gx-summary-report) (printed to console): Information about the FCS-GX run, including source genome taxonomy information and summary of identified contaminants.

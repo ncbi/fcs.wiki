@@ -1,7 +1,5 @@
 <base target="_blank">
 
-# FCS-GX Input
-
 Required inputs for `fcs.py screen genome`:
 
 * [Genome sequence file](#genome-sequence-file): `--fasta`

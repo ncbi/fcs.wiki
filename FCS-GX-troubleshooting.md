@@ -1,7 +1,5 @@
 <base target="_blank">
 
-# FCS-GX Troubleshooting
-
 Please check the [GitHub Issues]() page to see whether similar issues have been reported.
 
 Please check genome sequence formatting [requirements](https://github.com/ncbi/fcs/wiki/FCS-GX-input#genome-sequence-file) to see whether an invalid FASTA could be the source of the error.
@@ -16,22 +14,24 @@ FCS-GX is developed to operate on assembled genomes and is not intended to ident
 
 **GX is running slow. What should I do?**
 
-The time it takes to complete the initial download of the FCS-GX database is variable depending on method but should complete in under an hour. If the database is loaded into RAM, contamination screening for most genomes should complete on the order of minutes, not hours. See the below table for estimated run times for select model organisms:
+The time it takes to complete the initial download of the FCS-GX database is variable depending on method but should complete in under an hour. If the database is loaded into RAM, contamination screening for most genomes should complete on the order of minutes, not hours. See the below table for estimated run times for select model organisms using 48 cores:
 
  organism    | accsssion | genome size | run time |
 | -------- | ------- | ------- | ------- |
 | Escherichia coli | GCF_000005845.2 | 4.6 Mb | 10s |
 | Drosophila melanogaster | GCF_000001215.4  | 143.7 Mb | 34s |
 | Homo sapiens | GCF_009914755.1 | 3.1 Gb | 6m57s |
-| Triticum aestivum | GCF_018294505.1 | 14.6 Gb | 34s |
+| Triticum aestivum | GCF_018294505.1 | 14.6 Gb | 17m23s |
 
 If the database is not loaded into RAM, this process should take a little bit longer. The most common reason for FCS-GX running slow is inadequate host memory. A host with 512 GiB shared memory is required to to hold the database and accessory files. Not running on a large-RAM server will result in extremely long run times (as much as a 10000x difference in performance).
 
-**The taxonomy assignment in the action report doesn't make sense...**
+**The taxonomy assignment in the action/taxonomy report doesn't make sense...**
+
+Due to the limitations in the taxonomic representation for some groups, the assigned species may be a different species or even may be a different genus from the reported top organism. See [Technical Information](#technical-information) for additional details on database construction and taxonomic assignment.
 
 **I believe FCS-GX is reporting false positive contamination in my genome**
 
-**How do you differentiate between contamination and lateral gene transfer?**
+Please report any concerns with false positive contamination results on the [GitHub Issues](https://github.com/ncbi/fcs/issues) page.
 
 **What files are important for debugging purposes?**
 The `validate_fasta.txt` file can reveal invalid FASTA issues for input genomes. The `fcs_adaptor.log` can reveal other issues with the FCS-adaptor run. When submitting a [GitHub Issue](https://github.com/ncbi/fcs/issues), include `fcs_adaptor.log` and run in `--debug` mode. 
@@ -50,7 +50,7 @@ GX includes additional logic to identify simple repeats with either short or lon
   
 FCS-GX screens against a large database of genomic sequences. Whole genome shotgun (WGS) genomes are included, but sequences shorter than 10 kb for eukaryotes or 1 kb for prokaryotes are omitted, as are certain sequences determined to be contaminants. Ideally, the screening database will be sufficiently large and diverse such that all sequences will generate a hit to either their expected division or a contaminant division. In reality, this is impossible to achieve and certain organisms from poorly represented parts of the taxonomic tree are difficult to identify (e.g., crustaceans and microsporidians). The alignment approach favors hits in coding regions and can align as low as 65-75% identity, which is needed for identifying contamination from novel species of bacteria, fungi, and other common contaminants.  
   
-### FCS-GX Database 
+### FCS-GX Database and Classification
   
 The FCS-GX database is built from the following:
 1. representative RefSeq prokaryotes
@@ -59,6 +59,7 @@ The FCS-GX database is built from the following:
 1. RefSeq plasmids
 1. additional GenBank fungi, nematodes, protists, algae, and bacteria (MAGs)
 
+The FCS-GX classification system uses eight larger taxonomic “kingdoms”: animals (Metazoa), plants (Viridiplantae), Fungi, protists (other Eukaryota), Bacteria, Archaea, Viruses, and Synthetic. Each kingdom is further divided into one to 21 taxonomic divisions based on BLAST name groupings (e.g., human taxid 9606 = BLAST name primates = gx division anml:primates) assigned by NCBI Taxonomy, enabling the detection of some types of contaminants below the kingdom level. See [here](https://github.com/ncbi/fcs-gx/blob/release/make_gxdb/blast_names_mapping.tsv) for a listing of the FCS-GX taxonomic divisions.
 
 ### Known Issues 
 

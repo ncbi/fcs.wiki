@@ -1,6 +1,5 @@
 <base target="_blank">
 
-# FCS-GX Quickstart
 FCS-GX detects contamination from foreign organisms in genome sequences. This tool is one module within the NCBI Foreign Contamination Screening (FCS) program suite.
 
 We recommend running FCS-GX after the initial contig assembly and on the final assembly prior to GenBank submission. If additional valid contaminants are identified in the final assembly, we recommend re-screening after contaminant removal. 
@@ -15,14 +14,15 @@ FCS-GX operates in six main steps:
 
 ## Quickstart
 * [Prerequisites](#prerequisites)
-* [Downloading FCS-GX](#downloading-fcs-gx)
+* [Download FCS-GX](#download-fcs-gx)
+* [Download the FCS-GX database](#download-the-fcs-gx-database)
 * [Screen the genome](#screen-the-genome)
 * [Clean the genome](#clean-the-genome)
 * [Usage examples](#usage-examples)
 * [Input](https://github.com/ncbi/fcs/wiki/FCS-GX-input)
 * [Output](https://github.com/ncbi/fcs/wiki/FCS-GX-output)
 * [Troubleshooting](https://github.com/ncbi/fcs/wiki/FCS-GX-troubleshooting)
-* [Privacy and collection of usage data](https://github.com/ncbi/fcs/PRIVACY.md)
+* [Privacy and collection of usage data](https://github.com/ncbi/fcs/blob/main/PRIVACY.md)
 
 
 ## Prerequisites 
@@ -37,7 +37,7 @@ FCS-GX operates in six main steps:
 **Note:** FCS-GX can be run in AWS or GCP. Please see [Amazon Web Services wiki](https://github.com/ncbi/fcs/wiki/Amazon-Web-Services) or [Google Cloud wiki](https://github.com/ncbi/fcs/wiki/Google-Cloud) to get started on creating a VM with Docker. Visit <a href="https://github.com/ncbi/fcs-gx" target="_blank">ncbi/fcs-gx repo</a> for source code.  
 
 
-## Retrieve the required files
+## Download FCS-GX
 
 1. Retrieve the `fcs.py` runner script:   
     ```
@@ -57,7 +57,7 @@ FCS-GX operates in six main steps:
     singularity inspect fcs-gx.sif  
     ```
 
-## Download the database 
+## Download the FCS-GX database 
 
 1. Download the db (for a slower alternative, see [FCS-GX input](https://github.com/ncbi/fcs/wiki/)): 
     ```  
