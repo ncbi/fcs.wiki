@@ -1,8 +1,5 @@
 <base target="_blank">
 
-# FCS-adaptor Quickstart
-
-
 FCS-adaptor detects adaptor and vector contamination in genome sequences. This tool is one module within the NCBI Foreign Contamination Screening (FCS) program suite.
 
 We recommend running FCS-adaptor after the initial contig assembly and on the final assembly prior to GenBank submission. If additional valid contaminants are identified in the final assembly, we recommend re-screening after contaminant removal.
@@ -122,9 +119,15 @@ Test that FCS-adaptor is operating normally on a small FASTA file:
     ```
     Confirm the cleaning actions:
     ```
+    grep seq_00001 fcs_adaptor_report.txt
+    seq_00001       230276  ACTION_TRIM     1..58   CONTAMINATION_SOURCE_TYPE_ADAPTOR:NGB00360.1:Illumina PCR Primer
+    
     grep seq_00001 outputdir/clean.fasta
     >seq_00001~59..230276
 
+    grep seq_00006 fcs_adaptor_report.txt
+    seq_00006       270219  ACTION_TRIM     100001..100058  CONTAMINATION_SOURCE_TYPE_ADAPTOR:NGB00360.1:Illumina PCR Primer
+    
     grep seq_00006 outputdir/clean.fasta
     >seq_00006~100059..270219
     >seq_00006~1..100000

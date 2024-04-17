@@ -1,7 +1,5 @@
 <base target="_blank">
 
-# FCS-adaptor Troubleshooting
-
 Please check the [GitHub Issues]() page to see whether similar issues have been reported.
 
 Please check genome sequence formatting [requirements](https://github.com/ncbi/fcs/wiki/FCS-adaptor-input#genome-sequence-file) to see whether an invalid FASTA could be the source of the error.
@@ -19,7 +17,7 @@ Sequences with the pattern `>gnl|uv|NGB*` from the [UniVec representation list](
 
 **I ran FCS-adaptor on my genome, why is NCBI still reporting adaptor contamination?**
 
-This could occur due to multiple reasons. If you ran FCS-adaptor for a single iteration, it is possible that tandem adaptors were not detected. Another common reason is that users assume the FCS-adaptor output file `cleaned_sequences/*.fa.gz` has all adaptor contamination removed. However, internal adaptors require the user to make a decision on masking vs. splitting and clean the genome with `fcs.py screen genome` to clean the sequences. See [Interpreting Outputs](https://github.com/ncbi/fcs/wiki/fcs-adaptor-quickstart#interpreting-outputs) for details. 
+This could occur due to multiple reasons. If you ran FCS-adaptor for a single iteration, it is possible that tandem adaptors were not detected. Another common reason is that users assume the FCS-adaptor output file `cleaned_sequences/*.fa.gz` has all adaptor contamination removed. However, internal adaptors require the user to make a decision on masking vs. splitting and clean the genome with `fcs.py screen genome` to clean the sequences. See [Interpreting Outputs](https://github.com/ncbi/fcs/wiki/FCS-adaptor-output#interpreting-outputs) for details. 
 
 **The FCS-adaptor hits don't match my sequencing library...**
 

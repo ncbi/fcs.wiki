@@ -1,7 +1,5 @@
 <base target="_blank">
 
-# FCS-adaptor Input
-
 Required inputs for `run_fcsadaptor.sh`:
 
 * [Genome sequence file](#genome-sequence-file): `--fasta`
@@ -14,7 +12,7 @@ Required inputs for `fcs.py clean genome`:
 
 * [Genome sequence file](#genome-sequence-file): `--fasta`
 
-* [FCS-adaptor action report](https://github.com/ncbi/fcs/wiki/FCS-adaptor-output#fcs-adaptor-action-report) `fcs_adaptor_report.txt`: Final contamination report with contaminant cleaning actions.
+* [FCS-adaptor report](https://github.com/ncbi/fcs/wiki/FCS-adaptor-output#fcs-adaptor-report) `fcs_adaptor_report.txt`: Final contamination report with contaminant cleaning actions.
 
 * Usage:  `fcs.py clean genome --help`
 

@@ -1,7 +1,5 @@
 <base target="_blank">
 
-# FCS-adaptor Output
-
 Expected outputs for `run_fcsadaptor.sh`:
 
 * `cleaned_sequences/*.fa.gz`: cleaned sequences file.
