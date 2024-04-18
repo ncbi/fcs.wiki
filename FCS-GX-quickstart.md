@@ -59,7 +59,7 @@ FCS-GX operates in six main steps:
 
 ## Download the FCS-GX database 
 
-1. Download the db (for a slower alternative, see [FCS-GX input](https://github.com/ncbi/fcs/wiki/)): 
+1. Download the db (for a slower alternative, see [FCS-GX input](https://github.com/ncbi/fcs/wiki/fcs-gx-input#fcs-gx-database-location)): 
     ```  
     curl -LO https://github.com/peak/s5cmd/releases/download/v2.0.0/s5cmd_2.0.0_Linux-64bit.tar.gz
     tar -xvf s5cmd_2.0.0_Linux-64bit.tar.gz

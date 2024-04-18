@@ -15,6 +15,7 @@
   - [Input](https://github.com/ncbi/fcs/wiki/FCS-GX-input)
   - [Output](https://github.com/ncbi/fcs/wiki/FCS-GX-output)
   - [Troubleshooting](https://github.com/ncbi/fcs/wiki/FCS-GX-troubleshooting)
+  - [Source code](https://github.com/ncbi/fcs-gx)
 
 * **Setting up FCS in the cloud**
 

@@ -74,7 +74,7 @@ Test that FCS-adaptor is operating normally on a small FASTA file:
 
 1. Download the test FASTA:
     ```
-    curl -LO https://github.com/ncbi/fcs/raw/main/examples/FCS_combo_test.fa
+    curl -LO https://zenodo.org/records/10932013/files/FCS_combo_test.fa
     ```
 1. Screen the genome:
     ```
