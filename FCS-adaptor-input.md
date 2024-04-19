@@ -14,7 +14,7 @@ Required inputs for `fcs.py clean genome`:
 
 * [FCS-adaptor report](https://github.com/ncbi/fcs/wiki/FCS-adaptor-output#fcs-adaptor-report) `fcs_adaptor_report.txt`: Final contamination report with contaminant cleaning actions.
 
-* Usage:  `fcs.py clean genome --help`
+* Usage:  `python3 fcs.py clean genome --help`
 
 ## Genome sequence file
 The genome sequence file should be provided in FASTA format, optionally compressed with gzip. There is currently no support for running FCS-adaptor on FASTQ-formatted reads directly.

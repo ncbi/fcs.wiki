@@ -210,7 +210,7 @@ Test that FCS-GX is operating normally on a small FASTA file.
 
 1. Clean the genome:
     ```
-    zcat fcsgx_test.fa.gz | python3 ./fcs.py clean genome --action-report ./gx_out/fcsgx_test.fa.6973.fcs_gx_report.txt --output clean.fasta --contam-fasta-out contam.fasta
+    cat FCS_combo_test.fa | python3 ./fcs.py clean genome --action-report ./gx_out/FCS_combo_test.4932.fcs_gx_report.txt --output clean.fasta --contam-fasta-out contam.fasta
     ```
     By default this will exclude 401 sequences (`EXCLUDE` in action report), trim 2 sequences (`TRIM`), and hardmask 2 sequences at internal contaminants (`FIX`):
     ```
