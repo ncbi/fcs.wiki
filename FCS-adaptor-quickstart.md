@@ -61,6 +61,11 @@ FCS-adaptor operates in three main steps:
     ```
     curl -LO https://github.com/ncbi/fcs/raw/main/dist/fcs.py
     ```
+1. If using **Singularity**, also download the FCS-GX sif file:
+    ```
+    curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/latest/fcs-gx.sif -Lo fcs-gx.sif
+    export FCS_DEFAULT_IMAGE=fcs-gx.sif
+    ```
 1. Perform cleaning actions on input genome. By default this will split contigs at internal `ACTION_TRIM` locations. Modify the `action` column to `FIX` for locations you wish to mask instead:
     ```
     zcat h_sapiens.fa.gz | python3 ./fcs.py clean genome --action-report ./outputdir/fcs_adaptor_report.txt --output clean.fasta --contam-fasta-out contam.fasta
